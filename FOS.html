@@ -915,6 +915,10 @@ button,.btn2,.cbtn,.nv,.inp,select{touch-action:manipulation}
 .rbtn:not(:disabled):active{background:#cf3d35}
 .fb:not(:disabled):not(.on):not(.rng):active{background:#f3f5f9;border-color:#c3cad8}
 .rmd .rbs .no:not(:disabled):active{background:#e0e0e0}
+
+.emvl{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:2px 0;min-height:24px;font:inherit;font-size:14px;font-weight:600;color:var(--blue);cursor:pointer;text-align:left}.emvl svg{width:16px;height:16px;flex:0 0 auto}.emvl:hover span{text-decoration:underline}.emvl:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}.ait.emvt{flex-wrap:nowrap}.ait.emvt b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ait.emvt .pill,.ait.emvt .emvl{flex:none}.emvl.sm{font-size:12px;font-weight:500}.emvl.sm svg{width:14px;height:14px}
+.emv .emvb{min-height:120px;max-height:360px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:14px;line-height:1.5;background:#f6f7fa;word-break:break-word}.emv .emvb p,.emv .emvb div{margin:0 0 8px}.emv .emvb h1{font-size:24px;margin:0 0 8px}.emv .emvb h2{font-size:20px;margin:0 0 8px}.emv .emvb h3{font-size:17px;margin:0 0 8px}.emv .emvb table{border-collapse:collapse;margin:6px 0;min-width:100%}.emv .emvb td,.emv .emvb th{border:1px solid #c5ccd8;padding:6px 8px;min-width:60px;vertical-align:top}.emv .emvb th{font-weight:700;background:#eceff4;text-align:left}.emv .emvb blockquote{margin:6px 0;padding:2px 12px;border-left:3px solid #c5ccd8;color:#4a5365}.emv .emvb a{color:var(--blue);text-decoration:underline}.emv .emvb ul,.emv .emvb ol{margin:0 0 8px;padding-left:28px}.emv .emvb ul.em-todo{list-style:none;padding-left:4px}.emv .emvb ul.em-todo input{margin-right:8px}
+.emv .emat{margin-top:8px;overflow-x:auto}.emv .emvs{color:#8a94a6;font-size:13px;margin-left:8px;white-space:nowrap}.emv .emvn{color:#8a94a6;font-size:14px}
 </style>
 </head>
 <body>
@@ -2002,7 +2006,8 @@ function saveCols(key){
  if(L){Object.keys(D.hidden).forEach(k=>{if(D.hidden[k]){delete L.cf[k];if(L.sort&&L.sort.k==k)L.sort=null}})}
  S.drawer=null;S.colDraft=null;render();
 }
-function closeDrawer(force){if(S.lform&&S.drawer&&S.drawer.type=='leadForm'){if(S.lform.saving)return;if(force!==true&&lfDirty()){lfAsk();return}}
+function closeDrawer(force){if(S.drawer&&S.drawer.type=='emailView'){emvClose();return}
+ if(S.lform&&S.drawer&&S.drawer.type=='leadForm'){if(S.lform.saving)return;if(force!==true&&lfDirty()){lfAsk();return}}
  if(S.oform&&S.drawer&&S.drawer.type=='oppForm'){if(S.oform.saving)return;if(force!==true&&opDirty()){lfAsk();return}}
  if(S.iform&&S.drawer&&S.drawer.type=='inqForm'){if(S.iform.saving)return;if(force!==true&&iqDirty()){lfAsk();return}}
  if(S.imp&&S.drawer&&S.drawer.type=='impLeads'){if(S.imp.saving)return;if(force!==true&&S.imp.file){liAsk();return}S.imp.run++}
@@ -3551,6 +3556,7 @@ function drawerHTML(){
  if(d.type=='contactForm')return contactFormHTML();
  if(d.type=='actForm')return activityFormHTML();
  if(d.type=='emailForm')return emailFormHTML();
+ if(d.type=='emailView')return emvHTML();
  if(d.type=='leadForm')return leadFormHTML();
  if(d.type=='oppForm')return oppFormHTML();
  if(d.type=='inqForm')return iqFormHTML();
@@ -3564,7 +3570,34 @@ const r=find('acts',d.id),ty=r.type;
  const dur=`<div class="fl"><label>Duration</label><div class="dur"><div class="fi2"><span class="ph2">HH</span></div><b>h</b><div class="fi2"><span class="ph2">MM</span></div><b>m</b></div></div>`;
  const row2=ty=='Call'?`${vdt(r)}${dur}${fl('Remind before',remLabel(r),'',{sel:1})}${fl('Reminder Date and Time',r.reminderInstant?formatInZone(r.reminderInstant,devId(),'full'):'','',{zi:ziIcon('',r.reminderInstant?Date.parse(r.reminderInstant):'')})}${fl('Direction','Outgoing','',{sel:1})}${fl('Purpose','','Select Call Purpose',{sel:1})}${fl('Outcome','','Select Call Outcome',{sel:1})}${fl('Status',r.status,'',{req:1,sel:1})}`
   :`${vdt(r)}${fl('Direction','Outgoing','',{sel:1})}${fl('Remind before',remLabel(r),'',{sel:1})}${fl('Reminder Date and Time',r.reminderInstant?formatInZone(r.reminderInstant,devId(),'full'):'','',{zi:ziIcon('',r.reminderInstant?Date.parse(r.reminderInstant):'')})}${fl('Subject',esc(r.subj||''),'',{full:1})}${fl('Outcome','','Select '+ty+' Outcome',{sel:1})}${fl('Status',r.status,'',{req:1,sel:1})}`;
- return `<div class="drb" onclick="closeDrawer()"></div><div class="dr"><div class="hd"><h2>View ${ty} Log</h2>${XR}</div><div class="bd"><div class="g2">${fl('Title',esc(r.title),'',{req:1,full:1})}${fl('Party',esc(r.party),'',{req:1,sel:1})}${fl('Opportunity',esc(r.opp||''),'Select Opportunity',{sel:1})}${flc('Contacts',r.contacts,'Select Contacts')}${row2}${fl('Priority',r.pri,'',{sel:1})}${fl('Owner',r.owner,'',{req:1,sel:1})}${flc('Other Team Members',r.team,'Select Team Members')}${fl('Notes',esc(r.notes||''),'Enter notes',{full:1,area:1})}</div></div><div class="ft sp"><button class="btn2 dl2" onclick="doAct('act','${r.id}','Delete')">Delete</button><div style="display:flex;gap:10px"><button class="btn2 g" onclick="closeDrawer()">Cancel</button><button class="btn2 p" onclick="doAct('act','${r.id}','Edit')">Edit</button></div></div></div>`}
+ return `<div class="drb" onclick="closeDrawer()"></div><div class="dr"><div class="hd"><h2>View ${ty} Log</h2>${emvEntry(r)?`<div class="hdr">${emvBtn(`emvOpen('${r.id}','log')`,'')}${XR}</div>`:XR}</div><div class="bd"><div class="g2">${fl('Title',esc(r.title),'',{req:1,full:1})}${fl('Party',esc(r.party),'',{req:1,sel:1})}${fl('Opportunity',esc(r.opp||''),'Select Opportunity',{sel:1})}${flc('Contacts',r.contacts,'Select Contacts')}${row2}${fl('Priority',r.pri,'',{sel:1})}${fl('Owner',r.owner,'',{req:1,sel:1})}${flc('Other Team Members',r.team,'Select Team Members')}${fl('Notes',esc(r.notes||''),'Enter notes',{full:1,area:1})}</div></div><div class="ft sp"><button class="btn2 dl2" onclick="doAct('act','${r.id}','Delete')">Delete</button><div style="display:flex;gap:10px"><button class="btn2 g" onclick="closeDrawer()">Cancel</button><button class="btn2 p" onclick="doAct('act','${r.id}','Edit')">Edit</button></div></div></div>`}
+
+/* ============ View Email (read-only) for Email activities created by Send Email ============ */
+const emvEntry=r=>r&&r.type=='Email'&&r.emailId?(S.data.emails||[]).find(m=>m.id==r.emailId)||null:null;
+const emvBtn=(oc,cls)=>`<button type="button" class="emvl ${cls}" aria-label="View Email" onclick="${oc}" onkeydown="event.stopPropagation()">${I.mail}<span>View Email</span></button>`;
+const emvFeed=r=>emvEntry(r)?emvBtn(`event.stopPropagation();emvOpen('${r.id}','feed')`,'sm'):'';
+function emvOpen(id,origin){
+ const a=find('acts',id);if(!emvEntry(a)){toast('Email not found.','r');return}
+ const cal=S.drawer&&S.drawer.type=='act'?!!S.drawer.cal:false,m=$('main');
+ S.emvY=m?m.scrollTop:0;S.drawer={type:'emailView',id,origin,cal};render();
+ if(m)m.scrollTop=S.emvY}
+function emvClose(){
+ const d=S.drawer,m=$('main'),y=m?m.scrollTop:0,w=window.scrollY;
+ if(d.origin=='log'&&find('acts',d.id))S.drawer={type:'act',id:d.id,cal:!!d.cal};else S.drawer=null;
+ render();if(m)m.scrollTop=y;window.scrollTo(0,w)}
+function emvBody(html){
+ const o=document.createElement('div');o.innerHTML=emSan(html); // same allow-list sanitiser as at send time
+ o.querySelectorAll('input').forEach(i=>{i.disabled=true;i.tabIndex=-1});
+ o.querySelectorAll('a').forEach(a=>{a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')});
+ return o.innerHTML}
+function emvHTML(){
+ const d=S.drawer,a=find('acts',d.id),e=emvEntry(a);if(!e)return '';
+ const chips=(l,v)=>v&&v.length?`<div class="fl full"><label>${l}</label><div class="fi2 vch">${v.map(x=>`<span class="vchip">${esc(x)}</span>`).join('')}</div></div>`:'';
+ const sch=e.mode=='Scheduled',inst=sch?(e.scheduledInstant||e.sentInstant):(e.sentInstant||e.createdInstant);
+ const at=e.attachments||[];
+ const att=`<div class="fl full"><label>Attachments</label>${at.length?`<div class="tw emat"><table class="t"><thead><tr><th>Name</th></tr></thead><tbody>${at.map(x=>`<tr><td><a class="emfn" href="#" onclick="event.preventDefault();toast('Preview File: allowed (prototype)','g')">${esc(x.name)}</a> <span class="emvs">${liSize(+x.size||0)}</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="emvn">No attachments</div>'}</div>`;
+ return `<div class="drb" onclick="closeDrawer()"></div><div class="dr cfm eml emv"><div class="hd"><h2>View Email</h2>${XR}</div><div class="bd"><div class="g2">${fl('From',esc(e.from||''))}${fl(sch?'Scheduled For':'Sent On',inst?formatInZone(inst,devId(),'full'):'')}${chips('To',e.to)}${chips('Cc',e.cc)}${chips('Bcc',e.bcc)}${fl('Subject',esc(e.subject||''),'',{full:1})}<div class="fl full"><label>Body</label><div class="emvb">${emvBody(e.bodyHtml)}</div></div>${att}</div></div><div class="ft"><button class="btn2 g" onclick="closeDrawer()">Close</button></div></div>`}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!CA.open&&S.drawer&&S.drawer.type=='emailView'){e.preventDefault();closeDrawer()}});
 /* ============ detail screens ============ */
 Object.assign(I,{
  bld:svg('<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>'),
@@ -3577,7 +3610,7 @@ Object.assign(I,{
  chL:svg('<path d="M15 5l-7 7 7 7"/>'),chR:svg('<path d="M9 5l7 7-7 7"/>')});
 const ACI={Email:['#6f6ef0',I.mail],Call:['#2f8f83',I.phone],Meeting:['#37b6e0',I.user],Task:['#3b8fe0',I.task]};
 function actItem(r){const [c,ic]=ACI[r.type],ini=r.owner.split(' ').map(w=>w[0]).join('').slice(0,2);
- return `<div class="ai aic2" role="button" tabindex="0" aria-label="${esc('View activity: '+r.title)}" onclick="actCardOpen('${r.id}')" onkeydown="if((event.key=='Enter'||event.key==' ')&&event.target===this){event.preventDefault();actCardOpen('${r.id}')}"><div class="aic" style="background:${c}">${ic}</div><div class="aim"><div class="ait"><b>${r.title}</b>${r.status=='In Progress'?'<span class="pill gn">In Progress</span>':'<span class="pill gy" title="Completed">&nbsp;</span>'}</div><div class="aio"><span class="av">${ini}</span><span>${r.owner}</span><span class="pr">${r.pri}</span></div></div><div class="aid">${formatInZone(r.startInstant,rowZone(r),'full')}</div><span class="rb" data-pb onclick="event.stopPropagation();rowMenu(event,'act','${r.id}','feed')" onkeydown="event.stopPropagation()">${I.dots}</span></div>`}
+ return `<div class="ai aic2" role="button" tabindex="0" aria-label="${esc('View activity: '+r.title)}" onclick="actCardOpen('${r.id}')" onkeydown="if((event.key=='Enter'||event.key==' ')&&event.target===this){event.preventDefault();actCardOpen('${r.id}')}"><div class="aic" style="background:${c}">${ic}</div><div class="aim"><div class="ait${emvEntry(r)?' emvt':''}"><b>${r.title}</b>${r.status=='In Progress'?'<span class="pill gn">In Progress</span>':'<span class="pill gy" title="Completed">&nbsp;</span>'}${emvFeed(r)}</div><div class="aio"><span class="av">${ini}</span><span>${r.owner}</span><span class="pr">${r.pri}</span></div></div><div class="aid">${formatInZone(r.startInstant,rowZone(r),'full')}</div><span class="rb" data-pb onclick="event.stopPropagation();rowMenu(event,'act','${r.id}','feed')" onkeydown="event.stopPropagation()">${I.dots}</span></div>`}
 /* Activity Feed card (Lead / Opportunity Details) opens the same View Activity Log drawer as the row menu "View Activity"; the page keeps its scroll position */
 function actCardOpen(id){if(S.permView===false){toast(MSG_VIEW,'r');return}const m=$('main'),y=m?m.scrollTop:0,w=window.scrollY;doAct('act',id,'View Activity');if(m)m.scrollTop=y;window.scrollTo(0,w)}
 const addBtn=(b,l)=>`<button class="fb addn" onclick="guard('${b}','${l}')">${I.plusc} Add New</button>`;
@@ -3592,7 +3625,7 @@ function actPanel(list,b,lead){
  else{const f=list.filter(x=>at=='all'||x.type==at).sort((x,y)=>Date.parse(actInst(y))-Date.parse(actInst(x))||y.id.localeCompare(x.id));
   const now=nowMs(),up=f.filter(x=>Date.parse(actInst(x))>now),past=f.filter(x=>Date.parse(actInst(x))<=now);
   const box=(l,arr,msg)=>`<div class="sec">${l}</div><div class="sbox">${arr.length?arr.map(actItem).join(''):`<div class="se"><span class="mc">${I.minus}</span>${msg}</div>`}</div>`;
-  body=`<div class="ah"><h3>${at=='all'?'All Activities':TB.find(t=>t[0]==at)[1]}</h3><div class="ar">${lead&&at=='Email'?`<button class="fb addn" aria-label="Send Email" title="Send Email" onclick="emlOpen('${S.det.id}')">${I.mail} Send Email</button>`:''}<button class="fb addn" onclick="addAct('${b}')">${I.plusc} Add New</button>${rng}${tzToggleHTML()}</div></div>${box('Upcoming',up,'No upcoming activities')}${box('Past',past,'No past activities')}`}
+  body=`<div class="ah"><h3>${at=='all'?'All Activities':TB.find(t=>t[0]==at)[1]}</h3><div class="ar"><button class="fb addn" onclick="addAct('${b}')">${I.plusc} Add New</button>${rng}${tzToggleHTML()}</div></div>${box('Upcoming',up,'No upcoming activities')}${box('Past',past,'No past activities')}`}
  return `<div class="atabs">${TB.map(t=>`<button class="${at==t[0]?'on':''}" onclick="S.det.atab='${t[0]}';render()">${t[2]}${t[1]}</button>`).join('')}</div><div class="apan">${body}</div>`}
 
 
@@ -3631,7 +3664,7 @@ function oppDHTML0(){
  const r=find('opps',S.det.id),b=r.branch,addr=r.party=='Jorasako Estate'?'Lakeview Road, Kolkata, West Bengal, India':r.ploc;
  const feed=S.data.acts.filter(x=>!x.calendarSample&&x.opp==r.n);
  const rows=[['Type',dash(r.type)],['Direction',dash(r.dir)],['Movement Type',dash(r.move)],['Origin Country',dash(r.orig)],['Destination Country',dash(r.dest)],['Trade Lane',dash(r.lane)],['Incoterm',dash(r.inco)],['Recurring Type',dash(r.recur)],['Estimated Volume',dash(r.vol)],['Estimated Shipment Date',fd(r.ship)||'--'],['Source',dash(r.source)],['Commodity Type',dash(r.comm)],['Commodity',dash(r.commodity)],['Expected Revenue',dash(r.rev)],['Expected Profit',dash(r.profit)],['Probability (%)',String(r.prob)],['Notes',dash(r.notes)]];
- return `${topbar('Opportunities','opps')}<div class="hcard"><div class="hm"><div class="hn"><h2>${r.n}</h2></div><div class="hl">${I.bld}${r.party}</div><div class="hl">${I.pin}${addr}</div></div><div class="hbtns"><button class="ebtn" onclick="opEdit('${r.id}')">Edit ${I.pen}</button><button class="abtn" data-pb onclick="oppMenu(event,'${b}')">Actions ⌄</button></div></div>
+ return `${topbar('Opportunities','opps',`<button class="rbtn emlb" aria-label="Send Email" title="Send Email" onclick="emoOpen('${r.id}')">${I.mail} Send Email</button>`)}<div class="hcard"><div class="hm"><div class="hn"><h2>${r.n}</h2></div><div class="hl">${I.bld}${r.party}</div><div class="hl">${I.pin}${addr}</div></div><div class="hbtns"><button class="ebtn" onclick="opEdit('${r.id}')">Edit ${I.pen}</button><button class="abtn" data-pb onclick="oppMenu(event,'${b}')">Actions ⌄</button></div></div>
  <div class="cols2"><div class="info"><h3>Information</h3>${ir('Estimated Start Date',fd(r.start)||'--')}${ir('Estimated Closure',fday(r.closure))}${ir('Owner',r.owner)}${ir('Priority',r.pri?`<span class="pr">${r.pri}</span>`:'--')}<hr class="hr"><h3>Service Type</h3>${r.svc?r.svc.split(';').map(x=>`<span class="tag">${x.trim()}</span>`).join(' '):'--'}<hr class="hr"><h3>Details</h3>${rows.map(x=>ir(x[0],x[1])).join('')}</div>
  <div class="rt"><div class="lt">Opportunity Stages</div>${stgPipe('pl2','opp',r)}${actPanel(feed,b,false)}</div></div>`}
 function oppMenu(e,b){showPop(e,`<div class="menu"><div onclick="oppAct('${b}','Create Inquiry')">Create Inquiry</div><div onclick="oppAct('${b}','Create Quotation')">Create Quotation</div></div>`)}
@@ -4642,6 +4675,17 @@ I.trash=svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>');
 function emlPrimary(r){const pc=S.data.contacts.find(c=>c.party==r.name),ok=v=>v&&v!='--'?v:'';return {name:ok(r.pc||(pc?pc.n:'')),email:ok(r.pcEmail||(pc?pc.email:''))}}
 const eSnap=c=>JSON.stringify([c.to,c.cc,c.bcc,c.subj,c.bodyHtml,c.atts.map(a=>a.name)]);
 const eDirty=()=>!!(S.eform&&S.eform.snap!==undefined&&eSnap(S.eform)!==S.eform.snap);
+function emoOpen(id){ // Send Email from Opportunity Details: To pre-fills with the party's primary contact
+ const r=find('opps',id);if(!r)return;
+ if(r.branch!==S.lb){toast(MSG_BLOCK,'r');return}
+ if(!emlOK()){toast(MSG_PERM,'r');return}
+ getMode();
+ const em=emlPrimary({name:r.party}).email;
+ S.cform=null;S.aform=null;
+ const c=S.eform={leadId:'',src:'opp',oppId:id,oppName:r.n,origin:'',contactId:'',party:r.party,from:liUserEmail(ME),to:em?[em]:[],cc:[],bcc:[],noPc:!em,showCc:false,showBcc:false,tpl:'',subj:'',bodyHtml:'',atts:[],attErr:'',errs:{},saving:false,pk:null,cbId:null,cbQ:'',cbIdx:0,cbItems:[]};
+ S.drawer={type:'emailForm'};S.pop=null;render();
+ c.snap=eSnap(c);
+}
 function emcOpen(id,origin){ // Send Email from a Contact (View Contact header or row menu)
  const r=find('contacts',id);if(!r)return;
  if(r.branch!==S.lb){toast(MSG_BLOCK,'r');return}
@@ -4723,7 +4767,7 @@ function emSan(html){const d=new DOMParser().parseFromString('<body>'+(html||'')
 function emBodyInfo(html){const s=emSan(html),d=document.createElement('div');d.innerHTML=s;const t=d.textContent.replace(/ /g,' ');return {empty:!t.trim()&&!d.querySelector('table'),len:t.length,html:s}}
 /* ---- template ---- */
 function emMerge(c,t,isHtml){
- let nm,cn;if(c.src=='contact'){const k=find('contacts',c.contactId)||{};nm=c.party;cn=k.n||''}else{const r=find('leads',c.leadId);nm=r.name;cn=emlPrimary(r).name}
+ let nm,cn;if(c.src!='lead'){const k=find('contacts',c.contactId)||{};nm=c.party;cn=k.n||''}else{const r=find('leads',c.leadId);nm=r.name;cn=emlPrimary(r).name}
  const f=isHtml?esc:(x=>x),m={'{{Company}}':f(nm),'{{Contact Name}}':f(cn||'Sir/Madam'),'{{Owner}}':f(ME)};
  return Object.keys(m).reduce((a,k)=>a.split(k).join(m[k]),t);
 }
@@ -4993,7 +5037,7 @@ function emDo(){
  setTimeout(()=>{ // simulated send, no API call
   if(S.eform!==c)return;
   if(SPSET.emlFail){c.saving=false;emBusy(false);toast('Email could not be sent. Please try again.','r');return}
-  const ct=c.src=='contact',r=ct?{name:c.party}:find('leads',c.leadId),sub=c.subj.trim(),tz=devId(),now=nowMs(),mode='Sent';
+  const ct=c.src!='lead',r=ct?{name:c.party}:find('leads',c.leadId),sub=c.subj.trim(),tz=devId(),now=nowMs(),mode='Sent';
   const inst=wallClockToInstant(formatInZone(now,tz,'local'),tz);
   const all=[...c.to,...c.cc,...c.bcc].map(x=>x.trim().toLowerCase());
   const contacts=[];all.forEach(a=>S.data.contacts.forEach(x=>{if(x.party==r.name&&String(x.email||'').trim().toLowerCase()==a&&!contacts.includes(x.n))contacts.push(x.n)}));
@@ -5003,10 +5047,10 @@ function emDo(){
   const st=stgDefault('actstatus')||'In Progress';
   if(!Array.isArray(S.data.emails))S.data.emails=[];
   const eid='EM'+(S.data.emails.length+1)+'x'+Math.floor(Math.random()*1e4),aid='T'+(S.data.acts.length+1)+'x'+Math.floor(Math.random()*1e4);
-  const em={id:eid,actId:aid,leadId:c.leadId||'',ctxSrc:ct?'contact':'lead',contactId:ct?c.contactId:'',from:c.from,to:[...c.to],cc:[...c.cc],bcc:[...c.bcc],subject:sub,bodyHtml:emSan(c.bodyHtml),attachments:c.atts.map(a=>({name:a.name,size:a.size,type:a.type})),mode,createdBy:ME,createdInstant:new Date(now).toISOString()};
+  const em={id:eid,actId:aid,leadId:c.leadId||'',ctxSrc:c.src,oppId:c.oppId||'',contactId:ct?c.contactId:'',from:c.from,to:[...c.to],cc:[...c.cc],bcc:[...c.bcc],subject:sub,bodyHtml:emSan(c.bodyHtml),attachments:c.atts.map(a=>({name:a.name,size:a.size,type:a.type})),mode,createdBy:ME,createdInstant:new Date(now).toISOString()};
   em.sentInstant=inst;
   S.data.emails.unshift(em);
-  S.data.acts.unshift({id:aid,branch:S.lb,creator:ME,title:sub,type:'Email',startInstant:inst,reminderOffsetMin:ro,reminderInstant:ri,party:r.name,opp:'',contacts,owner:ME,team,status:st,pri:'Medium',notes:'',dir:'Outgoing',purpose:'',outcome:'',subj:sub,link:'',mtype:'',durH:'',durM:'',auto:true,emailId:eid});
+  S.data.acts.unshift({id:aid,branch:S.lb,creator:ME,title:sub,type:'Email',startInstant:inst,reminderOffsetMin:ro,reminderInstant:ri,party:r.name,opp:c.src=='opp'?c.oppName:'',contacts,owner:ME,team,status:st,pri:'Medium',notes:'',dir:'Outgoing',purpose:'',outcome:'',subj:sub,link:'',mtype:'',durH:'',durM:'',auto:true,emailId:eid});
   remUpsert(S.data.acts[0]);
   S.drawer=null;S.eform=null;render();
   toast('Email sent successfully.','g');
@@ -5019,10 +5063,9 @@ window.addEventListener('keydown',e=>{
 function emailFormHTML(){
  const c=S.eform,e=c.errs;
  const er=k=>`<div id="em_e_${k}">${e[k]?`<div class="err" role="alert">${esc(e[k])}</div>`:''}</div>`;
- const chipF=(k,req)=>`<div class="fl full"><div class="emlh"><label>${EML_LAB[k]}${req?'<span class="rq">*</span>':''}</label>${k=='to'?`<span class="emlx">${c.showCc?'':`<button type="button" class="emlk" onclick="emShow('cc')">Cc</button>`}${c.showBcc?'':`<button type="button" class="emlk" onclick="emShow('bcc')">Bcc</button>`}</span>`:''}</div><div class="inp mfd${e[k]?' bad':''}" id="em_b_${k}" onclick="$('em_in_${k}').focus()"><span id="em_c_${k}">${emChips(k)}</span><input id="em_in_${k}" autocomplete="off" aria-label="${EML_LAB[k]}" onkeydown="emKey(event,'${k}')" oninput="emChipIn(event,'${k}')" onpaste="emPaste(event,'${k}')" onblur="emAdd('${k}',this.value);this.value=''"></div>${k=='to'?`<div class="emh" id="em_h" style="${c.noPc&&!c.to.length?'':'display:none'}">${c.src=='contact'?'This Contact has no email. Enter a recipient.':'This Lead has no Primary Contact email. Enter a recipient.'}</div>`:''}${er(k)}</div>`;
+ const chipF=(k,req)=>`<div class="fl full"><div class="emlh"><label>${EML_LAB[k]}${req?'<span class="rq">*</span>':''}</label>${k=='to'?`<span class="emlx">${c.showCc?'':`<button type="button" class="emlk" onclick="emShow('cc')">Cc</button>`}${c.showBcc?'':`<button type="button" class="emlk" onclick="emShow('bcc')">Bcc</button>`}</span>`:''}</div><div class="inp mfd${e[k]?' bad':''}" id="em_b_${k}" onclick="$('em_in_${k}').focus()"><span id="em_c_${k}">${emChips(k)}</span><input id="em_in_${k}" autocomplete="off" aria-label="${EML_LAB[k]}" onkeydown="emKey(event,'${k}')" oninput="emChipIn(event,'${k}')" onpaste="emPaste(event,'${k}')" onblur="emAdd('${k}',this.value);this.value=''"></div>${k=='to'?`<div class="emh" id="em_h" style="${c.noPc&&!c.to.length?'':'display:none'}">${c.src=='contact'?'This Contact has no email. Enter a recipient.':c.src=='opp'?'This Opportunity has no Primary Contact email. Enter a recipient.':'This Lead has no Primary Contact email. Enter a recipient.'}</div>`:''}${er(k)}</div>`;
  return `<div class="drb" onclick="closeDrawer()"></div><div class="dr cfm eml"><div class="hd"><h2>Send Email</h2>${XR}</div><div class="bd"><div class="g2">
-  <div class="fl"><label>From</label><input class="inp ro" disabled value="${esc(c.from)}"></div>
-  <div class="fl"><label>Insert Template</label>${cbField('e_tpl')}</div>
+  <div class="fl full"><label>From</label><input class="inp ro" disabled value="${esc(c.from)}"></div>
   ${chipF('to',1)}
   ${c.showCc?chipF('cc',0):''}
   ${c.showBcc?chipF('bcc',0):''}
