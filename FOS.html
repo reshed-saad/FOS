@@ -716,21 +716,6 @@ button,.btn2,.cbtn,.nv,.inp,select{touch-action:manipulation}
 .limore{font-size:14px;color:#4a5365}
 .lispin{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:-2px;animation:lisp .7s linear infinite}@keyframes lisp{to{transform:rotate(360deg)}}
 .imp .btn2:disabled{opacity:.5;cursor:not-allowed}
-/* Import Contacts: Imported Contacts table (ci prefix) */
-.cin{font-size:13px;color:#4a5365;font-weight:500}
-.citw{border:1px solid #e1e4ea;border-radius:6px;max-height:340px;overflow:auto;background:#fff}
-.cit{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px}
-.cit th,.cit td{padding:8px 13px;border-bottom:1px solid #eef0f4;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;height:37px}
-.cit th{position:sticky;top:0;background:#f4f6fa;font-weight:600;z-index:2;text-overflow:clip}
-.cit tr.cier td{background:#fdf0ef}.cit tr.ciwr td{background:#fffaf0}
-.cit .cir,.cit .cis{position:sticky;z-index:3}.cit .cir{left:0;padding-left:10px;padding-right:8px}.cit .cis{left:72px;padding:0;text-align:center}.cit th.cir,.cit th.cis{z-index:5;background:#f4f6fa}
-.cit tr.cier .cir{box-shadow:inset 3px 0 0 #d93a3a}.cit tr.ciwr .cir{box-shadow:inset 3px 0 0 #e8a317}
-.cit tr.cier .cis{box-shadow:inset 3px 0 0 #d93a3a,inset -1px 0 0 #eef0f4}.cit tr.ciwr .cis{box-shadow:inset 3px 0 0 #e8a317,inset -1px 0 0 #eef0f4}
-.cit td.cie{background:#f9dcdc!important;font-weight:700;color:#8a1f17}.cit td.ciw{background:#ffe9b8!important;font-weight:700;color:#7a4a05}
-.cii{background:none;border:0;padding:0;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%}.cii:focus-visible{outline:2px solid #1f62e0;outline-offset:-2px}
-@media(pointer:coarse){.cii{width:40px;height:40px}}
-.cipop{position:absolute;z-index:40;background:#fff;border:1px solid #cfd5e2;border-radius:8px;box-shadow:0 8px 24px rgba(20,30,50,.22);padding:10px 12px;font-size:13px;color:#1d2433;max-height:calc(100% - 16px);overflow:auto}
-.cipt{font-weight:700;margin-bottom:6px}.cipi{padding:6px 0;border-top:1px solid #eef0f4;overflow-wrap:anywhere}.cipi:first-of-type{border-top:0}.cipi b.e{color:#b42318}.cipi b.w{color:#a15c07}.cipi div{margin-top:2px;color:#4a5365}
 @media(max-width:479px){.imp .lift{flex-wrap:wrap;justify-content:flex-end}}
 @media(pointer:coarse){.imp .btn2,.imp .lilnk,.imp .libr,.imp .xr{min-height:44px}.imp .xr{min-width:44px}.imp .lirm{min-width:44px;min-height:44px}.libtn{min-height:44px}}
 @media(max-width:599px){
@@ -1728,7 +1713,7 @@ function newL(k){return {sel:[S?S.lb:'A'],q:'',cf:{},sort:k=='acts'?{k:'date',di
 function newCols(){const c={};['leads','opps','contacts','acts'].forEach(k=>c[k]={order:['branch',...COLDEFS[k].map(x=>x.k)],hidden:{}});['desig','dept','phone2','source','mby','mdate'].forEach(k=>c.contacts.hidden[k]=true);c.oppsEmb={order:COLDEFS.oppsEmb.map(x=>x.k),hidden:{}};c.leadRep={order:COLDEFS.leadRep.map(x=>x.k),hidden:{}};c.oppRep={order:COLDEFS.oppRep.map(x=>x.k),hidden:{}};c.spRep={order:COLDEFS.spRep.map(x=>x.k),hidden:{}};return c}
 function init(keep){
  const ui=keep?{roleOff:S.roleOff,calAB:S.calAB}:{roleOff:false,calAB:true};
- S={repView:{lead:true,opp:true,sales:true},numFmt:'en',permLeadUpd:true,leadSaveFail:false,permLeadImport:true,leadImportFail:false,permContactImport:true,permLeadAdd:true,contactImportFail:false,user:1,lb:'A',screen:'landing',lp:null,det:null,data:(typeof S!='undefined'&&S&&S.data)?S.data:spLoadData(),bf:{open:null,q:''},loading:false,note:null,guide:false,drawer:null,calM:calIdx(),calDay:'',calScroll:true,calMore:null,cols:newCols(),emb:{q:''},calSel:['me'],calExp:{},calDD:false,setTab:'Lead Stage',...ui};
+ S={repView:{lead:true,opp:true,sales:true},numFmt:'en',permLeadUpd:true,leadSaveFail:false,permLeadImport:true,leadImportFail:false,permContactImport:true,permContactAdd:true,permLeadAdd:true,contactImportFail:false,user:1,lb:'A',screen:'landing',lp:null,det:null,data:(typeof S!='undefined'&&S&&S.data)?S.data:spLoadData(),bf:{open:null,q:''},loading:false,note:null,guide:false,drawer:null,calM:calIdx(),calDay:'',calScroll:true,calMore:null,cols:newCols(),emb:{q:''},calSel:['me'],calExp:{},calDD:false,setTab:'Lead Stage',...ui};
  S.L={leads:newL(),opps:newL(),contacts:newL(),acts:newL('acts'),leadRep:newL('leadRep'),oppRep:newL('oppRep'),spRep:newL('spRep')};
  iqReset();
 }
@@ -1866,7 +1851,7 @@ function listHTML(key){
  const rng=`<button class="fb rng" onclick="rangePop(event)">${I.cal}<span>${fmt(a)} - ${fmt(b)}</span><span class="rcar">▼</span></button>`;
  const createOnclick=key=='contacts'?"openContactForm('add')":key=='acts'?"openActivityForm()":key=='leads'?"lfOpen('add')":key=='opps'?"opOpen('add')":key=='inq'?"iqOpen('add')":`toast('${D.create}: form opens (prototype, not built)','g')`;
  const cbtn=`<button class="cbtn" ${key=='inq'&&!iqPerm('create')?`disabled title="${esc(MSG_PERM)}"`:''} onclick="${createOnclick}">${I.plus} ${D.create}</button>`,impOff=S.permLeadImport===false;
- return `<div class="ph">${key=='inq'?`<div class="iqhead"><h1>${D.title}</h1>${iqRadios()}</div>`:`<h1>${D.title}</h1>`}${key=='leads'?`<div class="phb"><button type="button" class="libtn${impOff?' off':''}" id="liImportBtn" aria-label="Import"${impOff?` aria-disabled="true" title="${esc(MSG_PERM)}"`:''} onclick="liOpenImport()">${LI_UP}<span>Import</span></button>${cbtn}</div>`:key=='contacts'?`<div class="phb"><button type="button" class="libtn${S.permContactImport===false?' off':''}" id="ciImportBtn" aria-label="Import"${S.permContactImport===false?` aria-disabled="true" title="${esc(MSG_PERM)}"`:''} onclick="ciOpenImport()">${LI_UP}<span>Import</span></button>${cbtn}</div>`:cbtn}</div>
+ return `<div class="ph">${key=='inq'?`<div class="iqhead"><h1>${D.title}</h1>${iqRadios()}</div>`:`<h1>${D.title}</h1>`}${key=='leads'?`<div class="phb"><button type="button" class="libtn${impOff?' off':''}" id="liImportBtn" aria-label="Import"${impOff?` aria-disabled="true" title="${esc(MSG_PERM)}"`:''} onclick="liOpenImport()">${LI_UP}<span>Import</span></button>${cbtn}</div>`:key=='contacts'?`<div class="phb">${S.permContactAdd===false?'':`<button type="button" class="libtn${S.permContactImport===false?' off':''}" id="ciImportBtn" aria-label="Import"${S.permContactImport===false?` aria-disabled="true" title="${esc(MSG_PERM)}"`:''} onclick="ciOpenImport()">${LI_UP}<span>Import</span></button>`}${cbtn}</div>`:cbtn}</div>
  <div class="card"><div class="frow">
   <div class="search">${I.search}<input id="gs" placeholder="${D.ph}" value="${L.q.replace(/"/g,'&quot;')}" oninput="setQ(this.value)"></div>
   <div class="sp"></div>${bfs}${fav}${am}${key=='acts'?tzToggleHTML():''}${rng}</div>
@@ -2011,7 +1996,7 @@ function closeDrawer(force){if(S.drawer&&S.drawer.type=='emailView'){emvClose();
  if(S.oform&&S.drawer&&S.drawer.type=='oppForm'){if(S.oform.saving)return;if(force!==true&&opDirty()){lfAsk();return}}
  if(S.iform&&S.drawer&&S.drawer.type=='inqForm'){if(S.iform.saving)return;if(force!==true&&iqDirty()){lfAsk();return}}
  if(S.imp&&S.drawer&&S.drawer.type=='impLeads'){if(S.imp.saving)return;if(force!==true&&S.imp.file){liAsk();return}S.imp.run++}
- if(S.cimp&&S.drawer&&S.drawer.type=='impContacts'){if(S.cimp.saving)return;if(force!==true&&S.cimp.file){ciAsk();return}S.cimp.run++}
+ if(S.cimp&&S.drawer&&S.drawer.type=='impContacts'){if(S.cimp.saving)return;S.cimp.run++}
  if(force!==true&&S.drawer&&S.drawer.type=='actForm'&&afDirty()){caAsk();return}
  if(S.eform&&S.drawer&&S.drawer.type=='emailForm'){if(S.eform.saving)return;if(force!==true&&eDirty()){caAsk();return}}
  const ev=S.eform&&S.drawer&&S.drawer.type=='emailForm'&&S.eform.origin=='view'?S.eform.contactId:'',lr=(S.lform||S.oform||S.iform||{}).ret,wasImp=!!(S.imp&&S.drawer&&S.drawer.type=='impLeads'),wasCi=!!(S.cimp&&S.drawer&&S.drawer.type=='impContacts');
@@ -2502,7 +2487,7 @@ async function liRead(z,name){
 function liXml(s){const x=new DOMParser().parseFromString(s,'application/xml');if(x.getElementsByTagName('parsererror').length)throw new Error('zip');return x}
 const liColIdx=a=>{let n=0;for(const ch of a)n=n*26+ch.charCodeAt(0)-64;return n-1};
 const liTxt=el=>[...el.getElementsByTagNameNS('*','t')].filter(x=>x.parentNode.localName!='rPh').map(x=>x.textContent).join('');
-function liSheet(xml,sst){
+function liSheet(xml,sst,num){
  const rows=[];let rn=0;
  for(const r of liXml(xml).getElementsByTagNameNS('*','row')){
   rn=+r.getAttribute('r')||rn+1;const cells={};let ci=-1;
@@ -2510,12 +2495,12 @@ function liSheet(xml,sst){
    if(c.localName!='c')continue;
    const m=/^([A-Za-z]+)/.exec(c.getAttribute('r')||'');ci=m?liColIdx(m[1].toUpperCase()):ci+1;
    const t=c.getAttribute('t'),ve=[...c.children].find(x=>x.localName=='v'),raw=ve?ve.textContent:'';
-   const v=String(t=='inlineStr'?liTxt(c):t=='s'?(sst[+raw]==null?'':sst[+raw]):t=='b'?(raw.trim()=='1'?'TRUE':'FALSE'):t=='e'?'':raw).trim();
+   const v=String(t=='inlineStr'?liTxt(c):t=='s'?(sst[+raw]==null?'':sst[+raw]):t=='b'?(raw.trim()=='1'?'TRUE':'FALSE'):t=='e'?'':num&&(!t||t=='n')&&raw!==''?num(raw,c.getAttribute('s')):raw).trim();
    if(v!=='')cells[ci]=v}
   rows.push({n:rn,cells})}
  return rows;
 }
-async function liXlsx(buf,sheetName){
+async function liXlsx(buf,sheetName,numFmt){
  const z=liZip(buf),wb=liXml(await liRead(z,'xl/workbook.xml')),rel=liXml(await liRead(z,'xl/_rels/workbook.xml.rels')),rm={};
  for(const r of rel.getElementsByTagNameNS('*','Relationship'))rm[r.getAttribute('Id')]=r.getAttribute('Target');
  const sh=[...wb.getElementsByTagNameNS('*','sheet')].map(s=>({name:(s.getAttribute('name')||'').trim().toLowerCase(),state:s.getAttribute('state')||'visible',rid:s.getAttributeNS(LI_NS_R,'id')||s.getAttribute('r:id')}));
@@ -2524,7 +2509,7 @@ async function liXlsx(buf,sheetName){
  const tg=rm[pk.rid].startsWith('/')?rm[pk.rid].slice(1):'xl/'+rm[pk.rid].replace(/^\.\//,''),ss=await liRead(z,'xl/sharedStrings.xml'),sst=[];
  if(ss)for(const si of liXml(ss).getElementsByTagNameNS('*','si'))sst.push(liTxt(si));
  const sx=await liRead(z,tg);if(sx==null)throw new Error('zip');
- return liSheet(sx,sst);
+ return liSheet(sx,sst,numFmt?numFmt(await liRead(z,'xl/styles.xml')):null);
 }
 /* ---- validation ---- */
 const LI_LIM={'Company Name':100,'Short Name':100,'Legal Name':100,'City':100,'Zip Code':20,'Address Line 1':500,'Address Line 2':500,'Address Line 3':500,'Company Email':100,'Company Website':100,'Notes':1000,'First Name':50,'Last Name':50,'Email':100};
@@ -2701,48 +2686,47 @@ function impHTML(){
   ${c.file?'':'<div class="lilab">Attachment <span class="rq">*</span></div>'}${zone}${bar}${st}
  </div><div class="ft"><button type="button" class="btn2 liresetb" ${c.saving||!c.file?'disabled':''} onclick="liReset()">Reset</button><span class="lift"><button type="button" class="btn2 g" onclick="closeDrawer()">Cancel</button><button type="button" class="btn2 p" id="liSave" ${liCan()?'':'disabled'} onclick="liSave()">${c.saving?'<span class="lispin"></span>Importing...':'Save'}</button></span></div></div>`;
 }
-/* ============ Import Contacts (names start with ci; reuses the li* readers, helpers and styles unchanged) ============ */
-/* A Party is identified by the "Existing Party" TRUE/FALSE column plus a mandatory Party ID (no name matching).
-   TRUE: the contact is added to the Party with that ID. FALSE: a new Lead is created with the Party ID typed in the file. Contacts can be added to Active and Inactive Parties. */
+/* ============ Import Contacts (names start with ci; reuses the li* readers, helpers and styles) ============ */
+/* A contact is saved against an existing Party (Existing Party = Yes, by Party ID) or against a new Lead created by the import (Existing Party = No).
+   Only required fields are validated. Optional fields are saved when valid and saved blank when invalid. */
 const CI_H=['First Name','Last Name','Email','Phone No. (Primary)',"Owner's Email ID",'Source','Contact Department','Designation','Phone No. (Secondary)','Existing Party','Party ID','Party Name','Party Country Code','Party City','Party Address Line 1','Party Zip Code'];
-const CI_REQ=['First Name','Last Name','Email','Existing Party','Party ID','Party Name','Party Country Code'];
-const CI_HREQ=['First Name','Last Name','Email','Existing Party','Party ID','Party Name','Party Country Code'];
-const CI_LIM={...LI_LIM,'Party Name':100,'Phone No. (Primary)':20,'Phone No. (Secondary)':20,'Party Zip Code':20};
-const CI_MSG={...LI_MSG,none:'No contact data found in the uploaded file. Please add at least one contact detail and upload again.',max:'A maximum of 1000 contacts can be uploaded at a time. Please reduce the number of rows and upload again.'};
+const CI_REQ=['First Name','Last Name','Email','Existing Party'];
+const CI_MSG={fmt:LI_MSG.fmt,hdr:LI_MSG.hdr,none:'No contact found in the uploaded file. Please add at least one contact detail and upload again.',max:'A maximum of 1000 contacts can be uploaded at a time. Please reduce the number of rows and upload again.'};
 const CI_OWN="Owner's Email ID";
 const CI_TAKEN='User already exist, please contact the service team at service@freightoscope.com';
-const CI_PID_MAX=10; /* assumption: Party ID limit, kept in one place */
-const CI_PID=new RegExp('^[A-Za-z0-9.\\-]{1,'+CI_PID_MAX+'}$');
-const ciLow=s=>String(s||'').replace(/\s+/g,' ').trim().toLowerCase();
-const ciCtry=s=>ciLow(s).replace(/^the /,'');
+const ciKeyText=s=>String(s||'').replace(/\s+/g,' ').trim().toLowerCase();
 const ciOkEmail=m=>!!m&&LF_EMAIL.test(m)&&m.length<=LI_LIM['Email'];
 /* country name for a Lead: the FOS country list spelling when it has one (for example The Netherlands), else the ISO list name */
-const ciCountryName=cc=>{const n=LI_ISO[cc];return n?(lfCountries().find(x=>ciCtry(x)==ciCtry(n))||n):''};
-/* used only for warnings, never to link or block: trim, lower case, remove punctuation, collapse spaces (no abbreviations, no fuzzy matching) */
-const ciNormName=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,'').replace(/\s+/g,' ').trim();
-/* FMS-19198: Party visibility is logged-in branch only. Same source as the Contact form Party dropdown (cbItems('party') reads S.data.leads) but any role and any status. */
+const ciCountryName=cc=>{const n=LI_ISO[cc];if(!n)return '';const k=s=>ciKeyText(s).replace(/^the /,'');return lfCountries().find(x=>k(x)==k(n))||n};
+/* FMS-19198: Party visibility is logged-in branch only; every role and every status. A Lead without a code shows its record id as Party ID, as the Lead form does. */
 const ciPartyPool=()=>S.data.leads.filter(l=>l.branch==S.lb);
-const ciPid=l=>String(l.code||'').trim().toUpperCase();
+const ciPid=l=>String(l.code||l.id||'').trim().toUpperCase();
 function ciPoolMap(){const m=new Map();ciPartyPool().forEach(l=>{const k=ciPid(l);if(k&&!m.has(k))m.set(k,l)});return m}
-/* every Party ID in the data, all branches and statuses (only for the FALSE collision check) */
-function ciAllPartyIds(){const s=new Set();S.data.leads.forEach(l=>{const k=ciPid(l);if(k)s.add(k)});(S.data.parties||[]).forEach(p=>{if(p.id)s.add(String(p.id).trim().toUpperCase())});return s}
-/* emails that block a new Contact: Contacts of the logged-in branch plus every user (same lookup as the Lead import) */
+/* emails that block a new Contact: Contacts of the logged-in branch plus every user */
 function ciEmailSet(){const s=new Set();S.data.contacts.forEach(x=>{if(x.branch==S.lb&&x.email)s.add(String(x.email).trim().toLowerCase())});liUsers().forEach(u=>s.add(u.email.toLowerCase()));return s}
-const ciEmailTaken=(m,ex)=>(ex||ciEmailSet()).has(String(m||'').trim().toLowerCase());
-/* Existing Party: Yes/TRUE/Y/1 = true, No/FALSE/N/0 = false, anything else = null */
-const ciEP=v=>{const t=String(v==null?'':v).trim().toLowerCase();return ['yes','true','y','1'].includes(t)?true:['no','false','n','0'].includes(t)?false:null};
+/* Existing Party: Yes/TRUE = true, No/FALSE = false, anything else = null */
+const ciEP=v=>{const t=String(v==null?'':v).trim().toLowerCase();return t=='yes'||t=='true'?true:t=='no'||t=='false'?false:null};
+/* numeric cells as the text Excel displays: never exponent form; zero-padded formats (00000) keep their zeros */
+function ciNumFmt(stylesXml){
+ const codes={1:'0'},xfs=[];
+ if(stylesXml){const x=liXml(stylesXml);for(const f of x.getElementsByTagNameNS('*','numFmt'))codes[f.getAttribute('numFmtId')]=f.getAttribute('formatCode')||'';
+  const cx=x.getElementsByTagNameNS('*','cellXfs')[0];if(cx)for(const e of cx.children)xfs.push(e.getAttribute('numFmtId')||'0')}
+ return (raw,st)=>{const n=Number(raw);if(!isFinite(n))return raw;
+  const v=Number(n.toPrecision(15)),t=v.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:20}),code=codes[xfs[+st||0]]||'';
+  return /^0+$/.test(code)&&/^\d+$/.test(t)?t.padStart(code.length,'0'):t};
+}
 /* ---- template ---- */
+/* Instructions sheet: [row, height, [[column, style, text]]] */
+const CI_INS=[[1,22.0,[["A",9,"Field"],["B",10,"Field Value"],["C",10,"No. of Characters & Type"],["D",10,"Mandatory / Optional"],["E",11,"Other Validations"]]],[2,32.0,[["A",12,"First Name*"],["B",2,"Free Text"],["C",2,"1–50 Alpha Numeric & Special Characters"],["D",2,"Mandatory"],["E",13,"First Name must have a value. Value must not exceed 50 characters."]]],[3,32.0,[["A",12,"Last Name*"],["B",2,"Free Text"],["C",2,"1–50 Alpha Numeric & Special Characters"],["D",2,"Mandatory"],["E",13,"Last Name must have a value. Value must not exceed 50 characters."]]],[4,64.0,[["A",12,"Email*"],["B",2,"Free Text"],["C",2,"1–100 Alpha Numeric & Special Characters"],["D",2,"Mandatory"],["E",13,"Email must have a value in a valid email format. Value must not exceed 100 characters. The same Email cannot be used for two Contacts in the same branch, and cannot be the Email of a User."]]],[5,34.0,[["A",14,"Phone No. (Primary)"],["B",3,"Free Text"],["C",3,"1–20 Numeric & Special Characters"],["D",3,"Optional"],["E",15,"Letters are not allowed. If the value is not valid, it is not saved and the contact is still imported."]]],[6,34.0,[["A",16,"Owner's Email ID"],["B",4,"Free Text"],["C",4,"Email of an existing User"],["D",4,"Optional"],["E",17,"A blank Owner's Email ID, or an invalid one, saves the importing user as the owner."]]],[7,49.0,[["A",14,"Source"],["B",3,"Dropdown (Real-time, Company Master)"],["C",3,"Value from Dropdown"],["D",3,"Optional"],["E",15,"Each cell offers the Source options configured for the company. Optional. If the value is not valid, it is not saved and the contact is still imported."]]],[8,49.0,[["A",16,"Contact Department"],["B",4,"Dropdown (Real-time, Company Master)"],["C",4,"Value from Dropdown"],["D",4,"Optional"],["E",17,"Each cell offers the Contact Department options configured for the company. Optional. If the value is not valid, it is not saved and the contact is still imported."]]],[9,49.0,[["A",14,"Designation"],["B",3,"Dropdown (Real-time, Company Master)"],["C",3,"Value from Dropdown"],["D",3,"Optional"],["E",15,"Each cell offers the Designation options configured for the company. Optional. If the value is not valid, it is not saved and the contact is still imported."]]],[10,34.0,[["A",16,"Phone No. (Secondary)"],["B",4,"Free Text"],["C",4,"1–20 Numeric & Special Characters"],["D",4,"Optional"],["E",17,"Letters are not allowed. If the value is not valid, it is not saved and the contact is still imported."]]],[11,49.0,[["A",12,"Existing Party*"],["B",2,"Dropdown"],["C",2,"Yes or No"],["D",2,"Mandatory"],["E",13,"\"Yes\" or \"No\". Mandatory. Yes = add the contact to an existing Party. No = create a new Lead for the contact."]]],[12,64.0,[["A",12,"Party ID"],["B",2,"Free Text (Text format)"],["C",2,"A Party ID from the sheet Existing Parties"],["D",2,"Mandatory when Existing Party is Yes"],["E",13,"Mandatory when Existing Party is Yes. Copy it from the sheet Existing Parties. Must be empty when Existing Party is No (the system generates the Party ID of the new Lead). Contacts can be added to Active and Inactive Parties."]]],[13,34.0,[["A",12,"Party Name"],["B",2,"Free Text"],["C",2,"3–100 Alpha Numeric & Special Characters"],["D",2,"Mandatory when Existing Party is No"],["E",13,"Mandatory when Existing Party is No. 3 to 100 characters. Not used when Existing Party is Yes."]]],[14,49.0,[["A",14,"Party Country Code"],["B",3,"Lookup"],["C",3,"2 Alpha Characters (code from the sheet Lists)"],["D",3,"Optional"],["E",15,"Optional. Used only to create a new Lead (Existing Party = No). Same limits as Import Leads. If the value is not valid, it is not saved and the contact is still imported."]]],[15,49.0,[["A",16,"Party City"],["B",4,"Free Text"],["C",4,"3–100 Alpha Numeric & Special Characters"],["D",4,"Optional"],["E",17,"Optional. Used only to create a new Lead (Existing Party = No). Same limits as Import Leads. If the value is not valid, it is not saved and the contact is still imported."]]],[16,49.0,[["A",14,"Party Address Line 1"],["B",3,"Free Text"],["C",3,"3–500 Alpha Numeric & Special Characters"],["D",3,"Optional"],["E",15,"Optional. Used only to create a new Lead (Existing Party = No). Same limits as Import Leads. If the value is not valid, it is not saved and the contact is still imported."]]],[17,49.0,[["A",16,"Party Zip Code"],["B",4,"Free Text"],["C",4,"1–20 Alpha Numeric & Special Characters"],["D",4,"Optional"],["E",17,"Optional. Used only to create a new Lead (Existing Party = No). Same limits as Import Leads. If the value is not valid, it is not saved and the contact is still imported."]]],[18,0,[["A",18,""]]],[19,0,[["A",18,"Notes"]]],[20,0,[["A",19,"1. Rows with the same Party Name + Party Country Code + Party City (ignoring capital letters and extra spaces) create ONE new Lead. If any of these three differs, a separate Lead is created."]]],[21,0,[["A",19,"2. All optional fields (Phone No. (Primary), Phone No. (Secondary), Owner's Email ID, Source, Contact Department, Designation, Party Country Code, Party City, Party Address Line 1, Party Zip Code): if the value is not valid, it is not saved and the contact is still imported. A blank Owner's Email ID, or an invalid one, saves the importing user as the owner."]]],[22,0,[["A",19,"3. The same Email cannot be used for two Contacts in the same branch, and cannot be the Email of a User."]]],[23,0,[["A",19,"4. Row 2 and row 3 of the sheet Import Bulk Contact are samples. Replace or delete them before upload. Do not change, move, rename or delete the header row."]]]];
 const CI_STYLES="<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><numFmts count=\"0\"/><fonts count=\"9\"><font><name val=\"Calibri\"/><family val=\"2\"/><color theme=\"1\"/><sz val=\"11\"/><scheme val=\"minor\"/></font><font><name val=\"Calibri\"/><family val=\"2\"/><b val=\"1\"/><color rgb=\"FFFFFFFF\"/><sz val=\"11\"/></font><font><name val=\"Calibri\"/><family val=\"2\"/><color theme=\"10\"/><sz val=\"11\"/><u val=\"single\"/><scheme val=\"minor\"/></font><font><name val=\"Calibri\"/><family val=\"2\"/><b val=\"1\"/><sz val=\"11\"/></font><font><name val=\"Calibri\"/><family val=\"2\"/><sz val=\"11\"/><scheme val=\"minor\"/></font><font><name val=\"Calibri\"/><family val=\"2\"/><b val=\"1\"/><color rgb=\"FFFFFFFF\"/><sz val=\"11\"/><scheme val=\"minor\"/></font><font><name val=\"Calibri\"/><family val=\"2\"/><b val=\"1\"/><color rgb=\"FFFFFFFF\"/><sz val=\"11\"/></font><font><name val=\"Calibri\"/><family val=\"2\"/><b val=\"1\"/><sz val=\"11\"/></font><font><name val=\"Calibri\"/><family val=\"2\"/><sz val=\"11\"/></font></fonts><fills count=\"5\"><fill><patternFill/></fill><fill><patternFill patternType=\"gray125\"/></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FF1F3A68\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFEEF3FB\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FF1F3A68\"/></patternFill></fill></fills><borders count=\"8\"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style=\"thin\"><color rgb=\"FFD0D5DD\"/></bottom><diagonal/></border><border><left style=\"thin\"><color indexed=\"64\"/></left><right style=\"thin\"><color indexed=\"64\"/></right><top style=\"thin\"><color indexed=\"64\"/></top><bottom style=\"thin\"><color indexed=\"64\"/></bottom><diagonal/></border><border><left style=\"thin\"><color indexed=\"64\"/></left><right/><top style=\"thin\"><color indexed=\"64\"/></top><bottom/><diagonal/></border><border><left/><right/><top style=\"thin\"><color indexed=\"64\"/></top><bottom/><diagonal/></border><border><left/><right style=\"thin\"><color indexed=\"64\"/></right><top style=\"thin\"><color indexed=\"64\"/></top><bottom/><diagonal/></border><border><left style=\"thin\"><color indexed=\"64\"/></left><right/><top/><bottom style=\"thin\"><color rgb=\"FFD0D5DD\"/></bottom><diagonal/></border><border><left/><right style=\"thin\"><color indexed=\"64\"/></right><top/><bottom style=\"thin\"><color rgb=\"FFD0D5DD\"/></bottom><diagonal/></border></borders><cellStyleXfs count=\"2\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/><xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"0\"/></cellStyleXfs><cellXfs count=\"23\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"/><xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"0\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"1\"/><xf numFmtId=\"0\" fontId=\"3\" fillId=\"0\" borderId=\"1\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"top\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"4\" fillId=\"3\" borderId=\"1\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"top\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"4\" fillId=\"0\" borderId=\"1\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"top\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"5\" fillId=\"2\" borderId=\"2\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment horizontal=\"left\" vertical=\"center\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"2\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"/><xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"2\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"1\"/><xf numFmtId=\"49\" fontId=\"0\" fillId=\"0\" borderId=\"2\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"/><xf numFmtId=\"0\" fontId=\"1\" fillId=\"2\" borderId=\"3\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"center\"/></xf><xf numFmtId=\"0\" fontId=\"1\" fillId=\"2\" borderId=\"4\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"center\"/></xf><xf numFmtId=\"0\" fontId=\"1\" fillId=\"2\" borderId=\"5\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"center\"/></xf><xf numFmtId=\"0\" fontId=\"3\" fillId=\"0\" borderId=\"6\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"top\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"3\" fillId=\"0\" borderId=\"7\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"top\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"4\" fillId=\"3\" borderId=\"6\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"top\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"4\" fillId=\"3\" borderId=\"7\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"top\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"4\" fillId=\"0\" borderId=\"6\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"top\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"4\" fillId=\"0\" borderId=\"7\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"top\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"7\" fillId=\"0\" borderId=\"0\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"/><xf numFmtId=\"0\" fontId=\"8\" fillId=\"0\" borderId=\"0\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"/><xf numFmtId=\"0\" fontId=\"6\" fillId=\"4\" borderId=\"0\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"/><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"top\" wrapText=\"1\"/></xf><xf numFmtId=\"49\" fontId=\"3\" fillId=\"0\" borderId=\"6\" applyAlignment=\"1\" pivotButton=\"0\" quotePrefix=\"0\" xfId=\"0\"><alignment vertical=\"top\" wrapText=\"1\"/></xf></cellXfs><cellStyles count=\"2\"><cellStyle name=\"Normal\" xfId=\"0\" builtinId=\"0\"/><cellStyle name=\"Hyperlink\" xfId=\"1\" builtinId=\"8\"/></cellStyles><tableStyles count=\"0\" defaultTableStyle=\"TableStyleMedium9\" defaultPivotStyle=\"PivotStyleLight16\"/><colors><indexedColors><rgbColor rgb=\"00000000\"/><rgbColor rgb=\"00FFFFFF\"/><rgbColor rgb=\"00FF0000\"/><rgbColor rgb=\"0000FF00\"/><rgbColor rgb=\"000000FF\"/><rgbColor rgb=\"00FFFF00\"/><rgbColor rgb=\"00FF00FF\"/><rgbColor rgb=\"0000FFFF\"/><rgbColor rgb=\"00000000\"/><rgbColor rgb=\"00FFFFFF\"/><rgbColor rgb=\"00FF0000\"/><rgbColor rgb=\"0000FF00\"/><rgbColor rgb=\"000000FF\"/><rgbColor rgb=\"00FFFF00\"/><rgbColor rgb=\"00FF00FF\"/><rgbColor rgb=\"0000FFFF\"/><rgbColor rgb=\"00800000\"/><rgbColor rgb=\"00008000\"/><rgbColor rgb=\"00000080\"/><rgbColor rgb=\"00808000\"/><rgbColor rgb=\"00800080\"/><rgbColor rgb=\"00008080\"/><rgbColor rgb=\"00C0C0C0\"/><rgbColor rgb=\"00808080\"/><rgbColor rgb=\"009999FF\"/><rgbColor rgb=\"00993366\"/><rgbColor rgb=\"00FFFFCC\"/><rgbColor rgb=\"00CCFFFF\"/><rgbColor rgb=\"00660066\"/><rgbColor rgb=\"00FF8080\"/><rgbColor rgb=\"000066CC\"/><rgbColor rgb=\"00CCCCFF\"/><rgbColor rgb=\"00000080\"/><rgbColor rgb=\"00FF00FF\"/><rgbColor rgb=\"00FFFF00\"/><rgbColor rgb=\"0000FFFF\"/><rgbColor rgb=\"00800080\"/><rgbColor rgb=\"00800000\"/><rgbColor rgb=\"00008080\"/><rgbColor rgb=\"000000FF\"/><rgbColor rgb=\"0000CCFF\"/><rgbColor rgb=\"00CCFFFF\"/><rgbColor rgb=\"00CCFFCC\"/><rgbColor rgb=\"00FFFF99\"/><rgbColor rgb=\"0099CCFF\"/><rgbColor rgb=\"00FF99CC\"/><rgbColor rgb=\"00CC99FF\"/><rgbColor rgb=\"00FFCC99\"/><rgbColor rgb=\"003366FF\"/><rgbColor rgb=\"0033CCCC\"/><rgbColor rgb=\"0099CC00\"/><rgbColor rgb=\"00FFCC00\"/><rgbColor rgb=\"00FF9900\"/><rgbColor rgb=\"00FF6600\"/><rgbColor rgb=\"00666699\"/><rgbColor rgb=\"00969696\"/><rgbColor rgb=\"00003366\"/><rgbColor rgb=\"00339966\"/><rgbColor rgb=\"00003300\"/><rgbColor rgb=\"00333300\"/><rgbColor rgb=\"00993300\"/><rgbColor rgb=\"00993366\"/><rgbColor rgb=\"00333399\"/><rgbColor rgb=\"00333333\"/></indexedColors></colors></styleSheet>";
-/* Instructions sheet of the approved template: [row, height, [[column, style, text]]] */
-const CI_INS=[[1,22.0,[["A",9,"Field"],["B",10,"Field Value"],["C",10,"No. of Characters & Type"],["D",10,"Mandatory / Optional"],["E",11,"Other Validations"]]],[2,32.0,[["A",12,"First Name*"],["B",2,"Free Text"],["C",2,"1–50 Alpha Numeric & Special Characters"],["D",2,"Mandatory"],["E",13,"First Name must have a value. Value must not exceed 50 characters."]]],[3,32.0,[["A",12,"Last Name*"],["B",2,"Free Text"],["C",2,"1–50 Alpha Numeric & Special Characters"],["D",2,"Mandatory"],["E",13,"Last Name must have a value. Value must not exceed 50 characters."]]],[4,64.0,[["A",12,"Email*"],["B",2,"Free Text"],["C",2,"1–100 Alpha Numeric & Special Characters"],["D",2,"Mandatory"],["E",13,"Email must have a value. Must be a valid email format. Value must not exceed 100 characters. Email must be unique within the uploaded file and must not already exist for another Contact in the same branch or for a User."]]],[5,32.0,[["A",14,"Phone No. (Primary)"],["B",3,"Free Text"],["C",3,"1–20 Numeric & Special Characters"],["D",3,"Optional"],["E",15,"Letters are not allowed. Value must not exceed 20 characters."]]],[6,64.0,[["A",16,"Owner's Email ID"],["B",4,"Free Text"],["C",4,"1–100 Alpha Numeric & Special Characters"],["D",4,"Optional"],["E",17,"If entered, must be a valid email format and match the email of an existing user. If left blank, Owner is imported blank. A new Lead created from this file uses the Owner of the first row of the Party, or you (the importing user) if that is blank."]]],[7,49.0,[["A",14,"Source"],["B",3,"Dropdown (Real-time, Company Master)"],["C",3,"Value from Dropdown"],["D",3,"Optional"],["E",15,"Each cell contains the Source options configured for the company (Source: Masters → Others → User Value Detail → Lead Source). One option should be selected. If left blank or not in the list, it is imported blank."]]],[8,34.0,[["A",16,"Contact Department"],["B",4,"Dropdown (Real-time, Company Master)"],["C",4,"Value from Dropdown"],["D",4,"Optional"],["E",17,"Each cell contains the Contact Department options configured for the company. If left blank or not in the list, it is imported blank."]]],[9,34.0,[["A",14,"Designation"],["B",3,"Dropdown (Real-time, Company Master)"],["C",3,"Value from Dropdown"],["D",3,"Optional"],["E",15,"Each cell contains the Designation options configured for the company. If left blank or not in the list, it is imported blank."]]],[10,32.0,[["A",16,"Phone No. (Secondary)"],["B",4,"Free Text"],["C",4,"1–20 Numeric & Special Characters"],["D",4,"Optional"],["E",17,"Letters are not allowed. Value must not exceed 20 characters."]]],[11,49.0,[["A",12,"Existing Party*"],["B",2,"Dropdown"],["C",2,"Yes or No"],["D",2,"Mandatory"],["E",13,"Must be Yes or No. Yes: the contact is added to the existing Party with the Party ID in this row. No: a new Lead is created with the Party ID in this row."]]],[12,64.0,[["A",12,"Party ID*"],["B",2,"Free Text"],["C",2,"1-10 characters: letters, digits, hyphen (-) or period (.). No spaces."],["D",2,"Mandatory"],["E",13,"Must have a value. Upper or lower case is accepted, the ID is saved in upper case. Yes: must match an existing Party in the sheet Existing Parties (Active or Inactive). No: must not exist already for any Party. Rows with the same Party ID are one Party."]]],[13,49.0,[["A",12,"Party Name*"],["B",2,"Free Text"],["C",2,"1-100 Alpha Numeric & Special Characters"],["D",2,"Mandatory when Existing Party is No"],["E",13,"Name of the new Lead. When Existing Party is Yes it is not used to find the Party and never changes the Party. A warning is shown if it differs from the name saved for that Party ID."]]],[14,49.0,[["A",12,"Party Country Code*"],["B",2,"Lookup"],["C",2,"2 Alpha Characters (ISO Code)"],["D",2,"Mandatory when Existing Party is No"],["E",13,"Must be a valid 2-letter ISO Country Code from the Lists sheet. Upper or lower case is accepted. Used only to create the new Lead. Ignored when Existing Party is Yes."]]],[15,34.0,[["A",12,"Party City"],["B",2,"Free Text"],["C",2,"3-100 Alpha Numeric & Special Characters"],["D",2,"Optional"],["E",13,"If entered, must be 3 to 100 characters. Used only to create the new Lead."]]],[16,34.0,[["A",12,"Party Address Line 1"],["B",2,"Free Text"],["C",2,"3-500 Alpha Numeric & Special Characters"],["D",2,"Optional"],["E",13,"If entered, must be 3 to 500 characters. Used only to create the new Lead (the first filled value of the Party is used)."]]],[17,34.0,[["A",12,"Party Zip Code"],["B",2,"Free Text"],["C",2,"1-20 Alpha Numeric & Special Characters"],["D",2,"Optional"],["E",13,"Value must not exceed 20 characters. Used only to create the new Lead (the first filled value of the Party is used)."]]],[18,0,[["A",18,""]]],[19,0,[["A",19,""]]],[20,0,[["A",18,"Notes"]]],[21,0,[["A",19,"1. Row 2 of the sheet Import Bulk Contact is a sample. Replace or delete it before you upload."]]],[22,0,[["A",19,"2. Do not change, move, rename or delete the header row."]]],[23,0,[["A",19,"3. For an existing Party, set Existing Party to Yes and copy the Party ID from the sheet Existing Parties."]]],[24,0,[["A",19,"4. For a new Party, set Existing Party to No and enter a new Party ID. The Party ID must be new. A new Lead is created and the first contact of that Party in the file becomes its Primary Contact."]]],[25,0,[["A",19,"5. Rows with the same Party ID are one Party. Use the same Existing Party value on every row of the Party."]]],[26,0,[["A",19,"6. Contacts can be added to Active and Inactive Parties."]]]];
 const ciPartyRows=()=>ciPartyPool().slice().sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
 function ciTemplate(){
  const HD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships',RP='http://schemas.openxmlformats.org/package/2006/relationships';
  const is=(r,c,v,st)=>`<c r="${xcol(c)}${r}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`;
  const n=CI_H.length,last=xcol(n-1),pr=ciPartyRows();
- /* sheet 1 = the approved sample (styles: 5 header, 6 plain, 7 link, 8 text). Row 2 is taken from the first Party of the Existing Parties sheet so it passes validation when uploaded unchanged. */
- const R2=['Sharon','Roy','sharon.roy@julphar.test','+971 50 123 4567','sara.khan@freightoscope.test','Advertisement','OPERATION','Sales Executive','+971 4 123 4567','Yes','JULPHA','Julphar Pharma','AE','Ras Al Khaimah','',''];
- const R3=['Lewis','Hamilton','hamilton@ferrari.com','+9655566636','sara.khan@freightoscope.test','WCA Conference','Operations','Operations Manager','','No','SCFERR','Scuderia Ferrari','IT','Milan','',''];
+ /* sheet 1 with the two sample rows (styles: 5 header, 6 plain, 7 link, 8 text) */
+ const R2=['Sharon','Roy','sharon.roy@julphar.test','+971 50 123 4567','sara.khan@freightoscope.test','Advertisement','OPERATION','Sales Executive','+971 4 123 4567','Yes','JULPHA','','','','',''];
+ const R3=['Lewis','Hamilton','hamilton@ferrari.com','+9655566636','sara.khan@freightoscope.test','WCA Conference','Operations','Operations Manager','','No','','Scuderia Ferrari','IT','Milan','',''];
  const TX=[3,8,9,10,15],S2=[6,6,7,8,7,6,6,6,8,8,8,6,6,6,6,8],S3=[6,6,1,8,7,6,6,6,8,8,8,6,6,6,6,8];
  const W=[[1,2,16],[3,3,28],[4,4,20],[5,5,30],[6,6,20],[7,8,24],[9,11,20],[12,12,26],[13,14,18],[15,15,32],[16,16,16]],cols='<cols>'+W.map(([a,b,w])=>`<col min="${a}" max="${b}" width="${w}" style="6" customWidth="1"/>`).join('')+'</cols>';
  const LK=[[5,'A',SOURCES],[6,'B',DEPTS],[7,'C',DESIGS]];
@@ -2753,19 +2737,18 @@ function ciTemplate(){
  const HL=[['C',2,R2[2]],['E',2,R2[4]],['C',3,R3[2]],['E',3,R3[4]]];
  const sh1=HD+`<worksheet ${NS} xmlns:r="${RT}"><dimension ref="A1:${last}1001"/><sheetViews><sheetView showGridLines="0" tabSelected="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15"/>${cols}<sheetData>${hdr}${body}</sheetData>${dv}<hyperlinks>${HL.map(([c,r],i)=>`<hyperlink ref="${c}${r}" r:id="rId${i+1}"/>`).join('')}</hyperlinks><pageMargins left="0.75" right="0.75" top="1" bottom="1" header="0.5" footer="0.5"/></worksheet>`;
  const rel1=HD+`<Relationships xmlns="${RP}">${HL.map(([c,r,m],i)=>`<Relationship Id="rId${i+1}" Type="${RT}/hyperlink" Target="${xe('mailto:'+m)}" TargetMode="External"/>`).join('')}</Relationships>`;
- /* Instructions: copied from the approved template */
+ /* Instructions */
  const ir=CI_INS.map(([r,ht,cs])=>`<row r="${r}"${ht?` ht="${ht}" customHeight="1"`:''}>${cs.map(([c,st,t])=>t===''?`<c r="${c}${r}" s="${st}"/>`:`<c r="${c}${r}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xe(t)}</t></is></c>`).join('')}</row>`).join('');
  const sh2=HD+`<worksheet ${NS}><dimension ref="A1:E${CI_INS[CI_INS.length-1][0]}"/><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15"/><cols><col min="1" max="1" width="26" customWidth="1"/><col min="2" max="2" width="30" customWidth="1"/><col min="3" max="3" width="36" customWidth="1"/><col min="4" max="4" width="22" customWidth="1"/><col min="5" max="5" width="78" customWidth="1"/></cols><sheetData>${ir}</sheetData><pageMargins left="0.75" right="0.75" top="1" bottom="1" header="0.5" footer="0.5"/></worksheet>`;
  const LL=[SOURCES,DEPTS,DESIGS,Object.keys(LI_ISO),Object.values(LI_ISO)],LH=['Source','Contact Department','Designation','Party Country Code','Country Name'],mx=Math.max(...LL.map(l=>l.length));
  let lr=`<row r="1" ht="32" customHeight="1">${LH.map((h,i)=>is(1,i,h,20)).join('')}${is(1,10,'These are the current values from your company masters. Use them for the dropdown columns and for Party Country Code.',21)}</row>`;
  for(let i=0;i<mx;i++)lr+=`<row r="${i+2}">${LL.map((l,c)=>l[i]!=null?is(i+2,c,l[i],0):'').join('')}</row>`;
  const sh3=HD+`<worksheet ${NS}><dimension ref="A1:K${mx+1}"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15"/><cols><col min="1" max="9" width="30" customWidth="1"/><col min="11" max="11" width="60" customWidth="1"/></cols><sheetData>${lr}</sheetData><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>`;
- /* Existing Parties: every Party visible in the logged-in branch (Active and Inactive), by name A-Z */
- const nowI=formatInZone(nowMs(),activeZoneId(),'local'),ts=nowI.slice(8,10)+'-'+MON3[+nowI.slice(5,7)-1]+'-'+nowI.slice(0,4)+' '+nowI.slice(11,16),bn=(BR[S.lb]||{}).n||S.lb;
+ /* Existing Parties: every Party of the logged-in branch (Active and Inactive), by name A-Z */
  const PH=['Party ID','Party Name','Party Role','Country','City','Status'],PS=[22,2,2,2,13,2];
- let pr4=`<row r="1" ht="105" customHeight="1">${PH.map((h,i)=>is(1,i,h,9)).join('')}${is(1,7,`Parties visible in branch ${bn} on ${ts}. Parties created after this time are not listed; the file is checked against live data when you upload. Contacts can be added to Active and Inactive Parties. Copy the Party ID into the Party ID* column.`,21)}</row>`;
+ let pr4=`<row r="1" ht="32" customHeight="1">${PH.map((h,i)=>is(1,i,h,9)).join('')}</row>`;
  pr.forEach((l,i)=>{const r=i+2,V=[ciPid(l),l.name||'',l.role||'',l.country||'',l.city||'',l.status||''];pr4+=`<row r="${r}">${V.map((v,c)=>v===''?`<c r="${xcol(c)}${r}" s="${PS[c]}"/>`:is(r,c,v,PS[c])).join('')}</row>`});
- const sh4=HD+`<worksheet ${NS}><dimension ref="A1:H${pr.length+1}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15"/><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="2" width="36" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/><col min="4" max="4" width="24" customWidth="1"/><col min="5" max="5" width="20" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/><col min="8" max="8" width="60" customWidth="1"/></cols><sheetData>${pr4}</sheetData><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>`;
+ const sh4=HD+`<worksheet ${NS}><dimension ref="A1:F${pr.length+1}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr baseColWidth="10" defaultColWidth="8.83203125" defaultRowHeight="15"/><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="2" width="36" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/><col min="4" max="4" width="24" customWidth="1"/><col min="5" max="5" width="20" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/></cols><sheetData>${pr4}</sheetData><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>`;
  const wb=HD+`<workbook ${NS} xmlns:r="${RT}"><workbookPr/><bookViews><workbookView activeTab="0" tabRatio="600"/></bookViews><sheets><sheet name="Import Bulk Contact" sheetId="1" state="visible" r:id="rId1"/><sheet name="Instructions" sheetId="2" state="visible" r:id="rId2"/><sheet name="Lists" sheetId="3" state="visible" r:id="rId3"/><sheet name="Existing Parties" sheetId="4" state="visible" r:id="rId4"/></sheets></workbook>`;
  const WS='application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml';
  return zipStored([
@@ -2780,125 +2763,85 @@ function ciDownload(){
  const a=document.createElement('a'),u=URL.createObjectURL(ciTemplate());a.href=u;a.download='FOS_Contact_Bulk_Import_Template.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
  toast('Template downloaded','g');
 }
-/* ---- row validation. ctx: {pool: Party ID -> Party of the logged-in branch, all: Set of every Party ID, skip: true when the row is a flag conflict (no Party ID lookup errors)} ---- */
-function ciCheck(r,users,ctx){
- const e=[],add=(col,type,msg)=>e.push({col,type,msg}),t=h=>r[h]||'',L=(h,msg)=>{if(t(h).length>CI_LIM[h])add(h,'Character Limit Exceeded',msg||h+' cannot exceed '+CI_LIM[h]+' characters')};
- for(const h of['First Name','Last Name']){if(!t(h))add(h,'Missing Field',h+' is missing');else L(h)}
- if(!t('Email'))add('Email','Missing Field','Email is missing');else{if(!LF_EMAIL.test(t('Email')))add('Email','Invalid Format','This email address is not valid');L('Email','Email cannot exceed 100 characters')}
- for(const h of['Phone No. (Primary)','Phone No. (Secondary)']){
-  if(/[A-Za-z]/.test(t(h)))add(h,'Invalid Format',h+' can only contain digits & special characters');
-  if(t(h).length>20)add(h,'Character Limit Exceeded',h+' cannot exceed 20 characters')}
- const ow=t(CI_OWN);
- if(ow){if(!LF_EMAIL.test(ow))add(CI_OWN,'Invalid Format','This owner email address is not valid');else if(!users.some(u=>u.email==ow.toLowerCase()))add(CI_OWN,'Owner Not Found','This owner could not be found')}
- /* the Existing Party value first; the Party ID rules that apply depend on it. A row with an invalid value shows only that error for the Party columns. */
- const ep0=t('Existing Party'),ep=ciEP(ep0),pid=t('Party ID').toUpperCase();
- if(ep===null){if(!ep0)add('Existing Party','Missing Field','Existing Party is required.');else add('Existing Party','Invalid Value','Existing Party must be Yes or No.');return e}
- if(!pid)add('Party ID','Missing Field','Party ID is required.');
- else if(!CI_PID.test(pid))add('Party ID','Invalid Format','Party ID must be 1 to '+CI_PID_MAX+' characters: letters, digits, hyphen or period, with no spaces.');
- else if(!ctx.skip&&ep===true&&!ctx.pool.has(pid))add('Party ID','Party Not Found','Party ID '+pid+' does not match an existing Party. Check the Existing Parties sheet, or set Existing Party to No to create a new Lead.');
- else if(!ctx.skip&&ep===false&&ctx.all.has(pid))add('Party ID','Duplicate Entry','Party ID '+pid+' already exists. Set Existing Party to Yes to add the contact to it, or use a different Party ID.');
- if(ep===false){
-  if(!t('Party Name'))add('Party Name','Missing Field','Party Name is required when Existing Party is No.');else L('Party Name');
-  const cc=t('Party Country Code');
-  if(!cc)add('Party Country Code','Missing Field','Party Country Code is required when Existing Party is No.');
-  else if(!/^[A-Za-z]{2}$/.test(cc))add('Party Country Code','Invalid Format','Country Code must be a valid 2-letter ISO code');
-  else if(!LI_ISO[cc.toUpperCase()])add('Party Country Code','Country Not Found','This country could not be found');
-  const ci=t('Party City'),a=t('Party Address Line 1');
-  if(ci&&(ci.length<3||ci.length>100))add('Party City','Character Limit Exceeded','Party City must be between 3 and 100 characters');
-  if(a&&(a.length<3||a.length>500))add('Party Address Line 1','Character Limit Exceeded','Party Address Line 1 must be between 3 and 500 characters');
-  L('Party Zip Code');
+/* ---- validation: the only checks that block Save. rows: [{n,rec}] ---- */
+function ciCheck(r){
+ const e=[],add=(col,type,msg)=>e.push({col,type,msg}),t=h=>r[h]||'';
+ for(const h of['First Name','Last Name']){if(!t(h))add(h,'Missing Field',h+' is missing');else if(t(h).length>LI_LIM[h])add(h,'Character Limit Exceeded',h+' cannot exceed '+LI_LIM[h]+' characters')}
+ if(!t('Email'))add('Email','Missing Field','Email is missing');else{if(!LF_EMAIL.test(t('Email')))add('Email','Invalid Format','This email address is not valid');if(t('Email').length>LI_LIM['Email'])add('Email','Character Limit Exceeded','Email cannot exceed 100 characters')}
+ const ep=ciEP(t('Existing Party')),pid=t('Party ID').trim(),pname=t('Party Name').trim();
+ if(ep===null){if(!t('Existing Party'))add('Existing Party','Missing Field','Existing Party is required.');else add('Existing Party','Invalid Value','Existing Party must be Yes or No.')}
+ else if(ep){if(!pid)add('Party ID','Missing Field','Party ID is required when Existing Party is Yes.')}
+ else{
+  if(pid)add('Party ID','Invalid Value','Party ID must be empty when Existing Party is No.');
+  if(!pname)add('Party Name','Missing Field','Party Name is required when Existing Party is No.');
+  else if(pname.length<3)add('Party Name','Invalid Value','Party Name must be at least 3 characters.');
+  else if(pname.length>100)add('Party Name','Character Limit Exceeded','Party Name must not exceed 100 characters.');
  }
  return e;
 }
 /* duplicate email guardrail. Skipped when the email itself is invalid. cnt: email -> rows in file; ex: ciEmailSet() */
 function ciEmailDup(r,cnt,ex){
- const e=[],m=r['Email']||'';if(!ciOkEmail(m))return e;
- if(cnt.get(m.trim().toLowerCase())>=2)e.push({col:'Email',type:'Duplicate Entry',msg:'This email appears more than once in this file'});
- if(ciEmailTaken(m,ex))e.push({col:'Email',type:'Duplicate Entry',msg:CI_TAKEN});
+ const e=[],m=r['Email']||'';if(!ciOkEmail(m))return e;const k=m.trim().toLowerCase();
+ if(cnt.get(k)>=2)e.push({col:'Email',type:'Duplicate Entry',msg:'This email appears more than once in this file'});
+ if(ex.has(k))e.push({col:'Email',type:'Duplicate Entry',msg:CI_TAKEN});
  return e;
 }
-/* a valid row as the record used for grouping and saving */
+/* full check against the current data: errors sorted by Excel row, then template column order */
+function ciValidate(rows){
+ const ex=ciEmailSet(),pool=ciPoolMap(),cnt=new Map(),errs=[];
+ rows.forEach(d=>{const m=d.rec['Email'];if(ciOkEmail(m)){const k=m.trim().toLowerCase();cnt.set(k,(cnt.get(k)||0)+1)}});
+ rows.forEach(d=>{const e=ciCheck(d.rec).concat(ciEmailDup(d.rec,cnt,ex)),pid=String(d.rec['Party ID']||'').trim();
+  if(ciEP(d.rec['Existing Party'])===true&&pid&&!pool.has(pid.toUpperCase()))e.push({col:'Party ID',type:'Party Not Found',msg:'Party ID '+pid+' does not match an existing Party. Check the Existing Parties sheet.'});
+  e.forEach(x=>errs.push({...x,row:d.n}))});
+ return errs.sort((a,b)=>a.row-b.row||CI_H.indexOf(a.col)-CI_H.indexOf(b.col));
+}
+/* an error-free row as the record that is saved: optional values are kept when valid, else blank (Owner: the importing user) */
 function ciNorm(r,users){
- const t=h=>r[h]||'',cc=t('Party Country Code').toUpperCase(),ow=t(CI_OWN).toLowerCase(),u=ow?users.find(x=>x.email==ow):null;
- return {fn:t('First Name'),ln:t('Last Name'),email:t('Email'),phone:t('Phone No. (Primary)'),owner:u?u.name:'',source:liMatch(SOURCES,t('Source')),dept:liMatch(DEPTS,t('Contact Department')),desig:liMatch(DESIGS,t('Designation')),phone2:t('Phone No. (Secondary)'),
-  ep:ciEP(t('Existing Party')),pid:t('Party ID').toUpperCase(),pname:t('Party Name').replace(/\s+/g,' ').trim(),praw:t('Party Name'),cc,country:ciCountryName(cc),city:t('Party City'),a1:t('Party Address Line 1'),zip:t('Party Zip Code')};
+ const t=h=>String(r[h]||'').trim(),len=(v,a,b)=>v.length>=a&&v.length<=b?v:'';
+ const phone=v=>/[A-Za-z]/.test(v)||v.length>20?'':v,u=users.find(x=>x.email.toLowerCase()==t(CI_OWN).toLowerCase()),cc0=t('Party Country Code').toUpperCase(),cc=/^[A-Z]{2}$/.test(cc0)&&LI_ISO[cc0]?cc0:'';
+ return {fn:t('First Name'),ln:t('Last Name'),email:t('Email'),phone:phone(t('Phone No. (Primary)')),phone2:phone(t('Phone No. (Secondary)')),owner:u?u.name:ME,
+  source:liMatch(SOURCES,t('Source')),dept:liMatch(DEPTS,t('Contact Department')),desig:liMatch(DESIGS,t('Designation')),
+  ep:ciEP(t('Existing Party')),pid:t('Party ID').toUpperCase(),pname:t('Party Name'),cc,country:ciCountryName(cc),city:len(t('Party City'),3,100),a1:len(t('Party Address Line 1'),3,500),zip:len(t('Party Zip Code'),1,20)};
 }
-/* ---- grouping by Party ID. good: [{n,r}] of error-free rows in file order */
-function ciGroup(good,ctx){
- const gm=new Map();
- good.forEach(x=>{const r=x.r;let g=gm.get(r.pid);
-  if(!g)gm.set(r.pid,g={pid:r.pid,ep:r.ep,rows:[],lead:r.ep?ctx.pool.get(r.pid):null,name:'',raw:'',cc:'',country:'',city:'',a1:'',zip:'',owner:r.owner||ME,source:r.source});
-  g.rows.push(x);
-  if(!r.ep){if(!g.name&&r.pname){g.name=r.pname;g.raw=r.praw}if(!g.cc&&r.cc){g.cc=r.cc;g.country=r.country}if(!g.city&&r.city)g.city=r.city;if(!g.a1&&r.a1)g.a1=r.a1;if(!g.zip&&r.zip)g.zip=r.zip}});
- return [...gm.values()];
-}
-/* ---- warnings (never block Save): Map row number -> [{col,type,msg}] ---- */
-const CI_NUM=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
-function ciWarnRows(data,pool){
- const W=new Map(),add=(n,col,type,msg)=>{if(!W.has(n))W.set(n,[]);W.get(n).push({col,type,msg})};
- const pn=new Map();ciPartyPool().forEach(l=>{const k=ciNormName(l.name);if(k&&!pn.has(k))pn.set(k,l)});
- const first=new Map(),names=new Map(),ok=[];
- data.forEach(d=>{const r=d.rec,ep=ciEP(r['Existing Party']),pid=r['Party ID'].toUpperCase();
-  if(ep===null||!CI_PID.test(pid))return;
-  const f=first.get(pid);if(!f)first.set(pid,{n:d.n,r,ep});
-  const g=first.get(pid);
-  if(g.ep===false&&ep===false){const nm=ciNormName(r['Party Name']);if(nm){if(!names.has(nm))names.set(nm,{pid,n:d.n,ids:new Set()});names.get(nm).ids.add(pid)}}
-  ok.push({d,ep,pid,g})});
- ok.forEach(({d,ep,pid,g})=>{const r=d.rec,raw=r['Party Name'],nm=ciNormName(raw);
-  if(ep===true){const l=pool.get(pid);if(l&&nm&&nm!=ciNormName(l.name))add(d.n,'Party Name','Name Mismatch',`Party ID ${pid} belongs to "${l.name}", but this row says "${raw}". The contact is saved against "${l.name}".`)}
-  else if(g.ep===false){
-   const l=nm&&pn.get(nm);if(l)add(d.n,'Party Name','Possible Duplicate Party',`Party Name "${raw}" matches the existing Party "${l.name}" (ID ${ciPid(l)}). A new Lead is still created. Set Existing Party to Yes and use that Party ID if you meant the existing Party.`);
-   const nf=nm&&names.get(nm);if(nf&&nf.pid!=pid){const k=nf.ids.size;add(d.n,'Party Name','Similar Party Names',`Party Name "${raw}" is also used with Party ID ${nf.pid} in row ${nf.n}. ${CI_NUM[k]||k} Leads are created.`)}
-   if(g.n!=d.n){const a=g.r,df=[['Party Name',x=>ciNormName(x)],['Party Country Code',x=>x.toUpperCase()],['Party City',x=>ciLow(x)],['Party Address Line 1',x=>ciLow(x)],['Party Zip Code',x=>ciLow(x)]].find(([h,fn])=>r[h]&&fn(r[h])!=fn(a[h]||''));
-    if(df)add(d.n,df[0],'Party Details Differ',`Row ${d.n} has different Party details from row ${g.n} of the same Party ID. The details of row ${g.n} are used.`)}}
-  });
- data.forEach(d=>{const r=d.rec;[['Source',SOURCES],['Contact Department',DEPTS],['Designation',DESIGS]].forEach(([h,l])=>{if(r[h]&&!liMatch(l,r[h]))add(d.n,h,'Not in List',`"${r[h]}" is not in the company list for ${h}. The field is saved blank.`)})});
- return W;
-}
-/* full check of the uploaded rows against the current data. data: [{n,rec}] */
-function ciAnalyze(data){
- const users=liUsers(),ex=ciEmailSet(),ctx={pool:ciPoolMap(),all:ciAllPartyIds()},errs=[],ec=new Set(),cnt=new Map(),per=new Map(),push=(row,x)=>{errs.push({...x,row});ec.add(row);if(!per.has(row))per.set(row,[]);per.get(row).push(x)};
- data.forEach(d=>{const m=d.rec['Email'];if(ciOkEmail(m)){const k=m.trim().toLowerCase();cnt.set(k,(cnt.get(k)||0)+1)}});
- /* the same Party ID must have the same Existing Party value on every row: a later row that differs from the first row of the ID is the conflict (and gets no other Party ID error) */
- const gm=new Map(),cf=new Map(),yn=b=>b?'Yes':'No';
- data.forEach(d=>{const ep=ciEP(d.rec['Existing Party']),pid=d.rec['Party ID'].toUpperCase();if(ep===null||!CI_PID.test(pid))return;const g=gm.get(pid);if(!g)gm.set(pid,{n:d.n,ep});else if(g.ep!==ep)cf.set(d.n,{pid,first:g,ep})});
- data.forEach(d=>{const x=cf.get(d.n);ciCheck(d.rec,users,x?{...ctx,skip:true}:ctx).concat(ciEmailDup(d.rec,cnt,ex)).forEach(e=>push(d.n,e));
-  if(x)push(d.n,{col:'Existing Party',type:'Party Details Conflict',msg:`Party ID ${x.pid} is ${yn(x.first.ep)} in row ${x.first.n} and ${yn(x.ep)} in row ${d.n}. Use the same Existing Party value on every row of this Party.`})});
- errs.sort((a,b)=>a.row-b.row||CI_H.indexOf(a.col)-CI_H.indexOf(b.col));
- const W=ciWarnRows(data,ctx.pool),ord=x=>CI_H.indexOf(x.col);
- const rows=data.map(d=>({n:d.n,rec:d.rec,errs:(per.get(d.n)||[]).slice().sort((a,b)=>ord(a)-ord(b)),warns:(W.get(d.n)||[]).slice().sort((a,b)=>ord(a)-ord(b))}));
- const good=data.filter(d=>!ec.has(d.n)).map(d=>({n:d.n,r:ciNorm(d.rec,users)})),groups=ciGroup(good,ctx);
- return {rows,errs,nrows:ec.size,nwarn:rows.reduce((a,r)=>a+r.warns.length,0),wrows:rows.filter(r=>r.warns.length).length,groups,good};
+/* Existing Party = No rows -> one new Lead per normalized Party Name + Country Code + City (saved values). recs: file order */
+function ciGroup(recs){
+ const m=new Map();
+ recs.forEach(r=>{if(r.ep!==false)return;const k=JSON.stringify([ciKeyText(r.pname),ciKeyText(r.cc),ciKeyText(r.city)]);if(!m.has(k))m.set(k,[]);m.get(k).push(r)});
+ return [...m.values()];
 }
 /* ---- import session ---- */
 function ciOpenImport(){
- if(S.permContactImport===false){toast(MSG_PERM,'b');return}
- S.cimp={file:null,status:'idle',fileErr:'',errs:[],data:[],rows:[],groups:[],nwarn:0,wrows:0,prog:0,run:0,saving:false,nrows:0};
+ if(S.permContactImport===false||S.permContactAdd===false){toast(MSG_PERM,'b');return}
+ S.cimp={file:null,status:'idle',fileErr:'',errs:[],data:[],sum:null,prog:0,run:0,saving:false,nrows:0};
  S.drawer={type:'impContacts'};S.pop=null;render();
  setTimeout(()=>{const d=document.querySelector('.dr.imp');if(d)d.focus({preventScroll:true})},0);
 }
-function ciRender(){ciPopClose();const b=document.querySelector('.dr .bd'),t=b?b.scrollTop:0;renderDrawer();const n=document.querySelector('.dr .bd');if(n)n.scrollTop=t}
-function ciAsk(){CA.title='Discard import?';CA.msg='The uploaded file will be discarded. Do you want to proceed?';CA.no='Keep Editing';CA.yes='Discard';caAsk()}
-function ciClear(c){Object.assign(c,{file:null,status:'idle',fileErr:'',errs:[],data:[],rows:[],groups:[],nwarn:0,wrows:0,prog:0,nrows:0})}
+function ciRender(){const b=document.querySelector('.dr .bd'),t=b?b.scrollTop:0;renderDrawer();const n=document.querySelector('.dr .bd');if(n)n.scrollTop=t}
+function ciClear(c){Object.assign(c,{file:null,status:'idle',fileErr:'',errs:[],data:[],sum:null,prog:0,nrows:0})}
 function ciReset(){const c=S.cimp;if(!c||c.saving||!c.file)return;c.run++;ciClear(c);ciRender();liLive('')}
 function ciBrowse(){const i=$('ciFile');if(i)i.click()}
-function ciChosen(el){const n=el.files?el.files.length:0,f=n?el.files[0]:null;el.value='';if(n>1)toast('Only one file can be uploaded at a time. Using the first file.','b');if(f)ciPick(f)}
+function ciChosen(el){const n=el.files?el.files.length:0,f=n?el.files[0]:null;el.value='';if(n>1)toast('Only one file can be uploaded at a time. Using the first file.','b');if(f)ciLoad(f)}
 function ciDrag(e,on){e.preventDefault();if(on===false&&e.currentTarget.contains(e.relatedTarget))return;const z=document.querySelector('.lizone');if(z)z.classList.toggle('drag',on!==false)}
-function ciDrop(e){e.preventDefault();const z=document.querySelector('.lizone');if(z)z.classList.remove('drag');const fs=e.dataTransfer&&e.dataTransfer.files,f=fs&&fs[0];if(fs&&fs.length>1)toast('Only one file can be uploaded at a time. Using the first file.','b');if(f)ciPick(f)}
+function ciDrop(e){e.preventDefault();const z=document.querySelector('.lizone');if(z)z.classList.remove('drag');const fs=e.dataTransfer&&e.dataTransfer.files,f=fs&&fs[0];if(fs&&fs.length>1)toast('Only one file can be uploaded at a time. Using the first file.','b');if(f)ciLoad(f)}
 function ciProg(c,p){c.prog=p;const e=$('ciProg');if(e)e.style.width=p+'%'}
 /* banner text, also read out to screen readers */
 function ciBanner(c){
- if(c.status=='err'&&!c.fileErr)return c.errs.length+' error(s) found in '+c.nrows+' row(s). Fix them in the Excel file and upload again.'+(c.nwarn?' '+c.nwarn+' warning(s) in '+c.wrows+' row(s) will not block the import.':'');
- return 'All rows passed validation. '+c.data.length+' contact(s) are ready to import.'+(c.nwarn?' '+c.nwarn+' warning(s) in '+c.wrows+' row(s): hover over or tap the amber rows to review them.':'');
+ if(c.status=='err')return c.errs.length+' error(s) found in '+c.nrows+' row(s). Fix them in the Excel file and upload again.';
+ return 'All rows passed validation. '+c.data.length+' contact(s) are ready to import. '+c.sum.x+' for existing Parties, '+c.sum.y+' new Lead(s).';
 }
-/* header row: exactly the 16 template headers in order (trimmed, case-insensitive; the asterisk is optional only on the headers that carry one) */
+/* puts the result of ciValidate on the session: state d (row errors) or state e (ready) */
+function ciApplyCheck(c,errs){
+ c.errs=errs;c.nrows=new Set(errs.map(e=>e.row)).size;c.sum=null;c.status=errs.length?'err':'ok';
+ if(!errs.length){const users=liUsers(),recs=c.data.map(d=>ciNorm(d.rec,users));c.sum={x:recs.filter(r=>r.ep).length,y:ciGroup(recs).length}}
+}
+/* header row: exactly the 16 template headers in order (trimmed, case-insensitive, one trailing * ignored) */
 function ciHeaderOk(hr){
  if(!hr)return false;const ks=Object.keys(hr.cells).map(Number).sort((a,b)=>a-b);
  if(ks.length!=CI_H.length||ks.some((k,i)=>k!=i))return false;
- const nh=t=>String(t||'').replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
- return CI_H.every((h,i)=>{const v=nh(hr.cells[i]),w=h.toLowerCase();return v==w||(CI_REQ.includes(h)&&v==w+'*')});
+ const nh=t=>String(t||'').trim().replace(/\*$/,'').trim().toLowerCase();
+ return CI_H.every((h,i)=>nh(hr.cells[i])==h.toLowerCase());
 }
-async function ciPick(f){
+async function ciLoad(f){
  const c=S.cimp;if(!c||c.saving)return;
  const id=++c.run,t0=Date.now(),live=()=>c.run==id&&S.cimp===c;
  ciClear(c);
@@ -2909,7 +2852,7 @@ async function ciPick(f){
   const buf=await f.arrayBuffer();if(!live())return;
   const h=new Uint8Array(buf.slice(0,4));let rows;
   ciProg(c,15);
-  if(h[0]==0x50&&h[1]==0x4b)rows=await liXlsx(buf,'import bulk contact');
+  if(h[0]==0x50&&h[1]==0x4b)rows=await liXlsx(buf,'import bulk contact',ciNumFmt);
   else throw new Error('fmt');
   if(!live())return;
   ciProg(c,35);
@@ -2920,10 +2863,9 @@ async function ciPick(f){
   if(!data.length){await wait();if(live())fail(CI_MSG.none);return}
   if(data.length>1000){await wait();if(live())fail(CI_MSG.max);return}
   ciProg(c,60);await liSleep(0);if(!live())return;
-  const res=ciAnalyze(data);
+  const errs=ciValidate(data);
   ciProg(c,100);await wait();if(!live())return;
-  c.data=data;c.rows=res.rows;c.errs=res.errs;c.nrows=res.nrows;c.nwarn=res.nwarn;c.wrows=res.wrows;c.groups=res.groups;
-  c.status=res.errs.length?'err':'ok';
+  c.data=data;ciApplyCheck(c,errs);
   liLive(ciBanner(c));
   ciRender();
   /* Prototype Controls: create a Party after the check, to test the live re-check on Save */
@@ -2936,111 +2878,56 @@ function ciSave(){
  c.saving=true;ciRender();
  setTimeout(()=>{
   if(S.cimp!==c)return;
-  if(S.contactImportFail){c.saving=false;ciRender();toast('Failed to import contacts. Please try again','r');return}
-  /* re-run the full validation against the live data: stop if anything is an error now (for example another Party was created with the same ID) */
-  const res=ciAnalyze(c.data);
-  if(res.errs.length){
-   c.saving=false;c.rows=res.rows;c.errs=res.errs;c.nrows=res.nrows;c.nwarn=res.nwarn;c.wrows=res.wrows;c.status='err';c.groups=[];ciRender();
-   toast('Party data changed since the file was checked. Please upload the file again.','b');liLive(ciBanner(c));return}
-  /* creating Leads needs the Lead Add permission; existing-Party-only files do not */
-  if(S.permLeadAdd===false&&res.groups.some(g=>!g.ep)){c.saving=false;ciRender();toast(MSG_PERM,'r');return}
-  /* build every record first, then apply */
-  const today=spToday(),lids=new Set(S.data.leads.map(l=>l.id)),cids=new Set(S.data.contacts.map(x=>x.id)),byRow=new Map(),leads=[],contacts=[];
-  let ln=S.data.leads.length,cn=S.data.contacts.length;
-  res.groups.forEach(g=>{
-   let lead;
-   if(!g.ep){
-    const f=g.rows[0].r;let id;do{id='PartiesL'+(++ln)}while(lids.has(id));lids.add(id);
-    const pc=(f.fn+' '+f.ln).trim(),o={a1:g.a1,city:g.city,state:'',zip:g.zip,country:g.country};
-    /* the Party/Lead code is the Party ID from the file (not lfGen) */
-    lead={isNew:true,id,code:g.pid,name:g.name,loc:[g.city,g.country].filter(Boolean).join(', ')||'--',stage:stgDefault('lead'),status:'Active',temp:liMasters().temp[0],owner:g.owner,branch:S.lb,fav:false,d:today,createdDate:today,createdBy:ME,by:ME,convStatus:'Pending',createdAsLead:true,viaImport:true,
-     addr:lfAddr(o),a1:g.a1,a2:'',a3:'',city:g.city,state:'',zip:g.zip,country:g.country,role:'Lead',source:g.source,industry:'',notes:'',short:'',legal:'',cemail:'',cphone:'',web:'',service:'',networks:'',
-     pc,pcEmail:f.email,pcPhone:f.phone,pcDesig:f.desig,primaryContact:pc};
-    leads.push(lead)}
-   else lead=g.lead;
-   g.rows.forEach(x=>byRow.set(x.n,{x,lead}))});
-  c.data.forEach(d=>{const {x,lead}=byRow.get(d.n),r=x.r;let id;do{id='CL'+(++cn)}while(cids.has(id));cids.add(id);
-   contacts.push({isNew:true,id,n:(r.fn+' '+r.ln).trim(),party:lead.name,ploc:lead.loc,leadId:lead.id,owner:r.owner||ME,email:r.email,phone:r.phone||'--',desig:r.desig,dept:r.dept,phone2:r.phone2,source:r.source,by:ME,branch:lead.branch||S.lb,d:today,viaImport:true})});
-  S.data.leads.unshift(...leads);S.data.contacts.unshift(...contacts);
-  const L=S.L.contacts;L.q='';L.cf={};L.sort=null;L.page=1;L.fav=false;if(L.rng.b<spToday())L.rng=defRange();
-  S.drawer=null;S.cimp=null;render();
+  const stop=(msg,kind)=>{c.saving=false;ciRender();if(msg)toast(msg,kind)};
+  /* all-or-nothing: keep the arrays as they were, and put them back if anything fails */
+  const keepL=S.data.leads.slice(),keepC=S.data.contacts.slice();
+  try{
+   const errs=ciValidate(c.data);
+   if(errs.length){ciApplyCheck(c,errs);liLive(ciBanner(c));stop();return}
+   const users=liUsers(),recs=c.data.map(d=>ciNorm(d.rec,users)),groups=ciGroup(recs);
+   if(S.permContactAdd===false||(S.permLeadAdd===false&&groups.length)){stop(MSG_PERM,'r');return}
+   if(S.contactImportFail)throw new Error('simulated');
+   const today=spToday(),pool=ciPoolMap(),lids=new Set(S.data.leads.map(l=>l.id)),cids=new Set(S.data.contacts.map(x=>x.id)),codes=new Set(S.data.leads.map(ciPid)),leadOf=new Map(),leads=[],contacts=[];
+   let ln=S.data.leads.length,cn=S.data.contacts.length;
+   /* one new Lead per group; defaults as a Lead created from the Contact form (FMS-18868); Party ID from lfGen, as the Lead form */
+   groups.forEach(g=>{
+    const f=g[0];let id;do{id='PartiesL'+(++ln)}while(lids.has(id));lids.add(id);
+    const code=lfGen(f.pname,codes);codes.add(code);
+    const pc=(f.fn+' '+f.ln).trim(),o={a1:f.a1,city:f.city,zip:f.zip,country:f.country};
+    const lead={isNew:true,id,code,name:f.pname,loc:[f.city,f.country].filter(Boolean).join(', ')||'--',stage:stgDefault('lead'),status:'Active',temp:'',owner:f.owner,source:f.source,primaryContact:pc,branch:S.lb,fav:false,d:today,createdDate:today,createdBy:ME,by:ME,convStatus:'Pending',createdAsLead:true,
+     addr:lfAddr(o),a1:f.a1,city:f.city,zip:f.zip,country:f.country,role:'Lead',pc,pcEmail:f.email,pcPhone:f.phone,pcDesig:f.desig,viaImport:true};
+    leads.push(lead);g.forEach(r=>leadOf.set(r,lead))});
+   recs.forEach(r=>{
+    const lead=r.ep?pool.get(r.pid):leadOf.get(r);if(!lead)throw new Error('party');
+    let id;do{id='CL'+(++cn)}while(cids.has(id));cids.add(id);
+    contacts.push({isNew:true,id,n:(r.fn+' '+r.ln).trim(),party:lead.name,ploc:lead.loc,leadId:lead.id,owner:r.owner,email:r.email,phone:r.phone||'--',desig:r.desig,dept:r.dept,phone2:r.phone2,source:r.source,by:ME,branch:S.lb,d:today,viaImport:true})});
+   S.data.leads.unshift(...leads);S.data.contacts.unshift(...contacts);
+   const L=S.L.contacts;L.q='';L.cf={};L.sort=null;L.page=1;L.fav=false;if(L.rng.b<spToday())L.rng=defRange();
+   S.drawer=null;S.cimp=null;render();
+  }catch(x){
+   S.data.leads.splice(0,S.data.leads.length,...keepL);S.data.contacts.splice(0,S.data.contacts.length,...keepC);
+   S.cimp=c;S.drawer={type:'impContacts'};stop('Failed to import contacts. Please try again','r');return}
   setTimeout(()=>{const b=$('ciImportBtn');if(b)b.focus({preventScroll:true})},0);
   toast('Contacts imported successfully','g');
  },600+Math.round(Math.random()*300));
 }
 /* Prototype Controls: set Lead CRECOL to Inactive (to test that Inactive Parties accept contacts) */
 function ciSetCrecol(){const l=S.data.leads.find(x=>ciPid(x)=='CRECOL'&&x.branch==S.lb);if(!l){toast('Lead CRECOL is not in this branch','b');return}l.status='Inactive';toast('Lead CRECOL is now Inactive','g');render()}
-/* ---- Imported Contacts table ---- */
-const ciHdr=h=>h+(CI_REQ.includes(h)?'*':'');
-const ciShow=(h,v)=>h=='Existing Party'?(ciEP(v)===true?'Yes':ciEP(v)===false?'No':v):v;
-function ciColW(rows){return CI_H.map(h=>{let m=ciHdr(h).length;rows.forEach(r=>{const l=String(ciShow(h,r.rec[h])).length;if(l>m)m=l});return Math.max(64,Math.min(280,Math.round(m*7.1+26)))})}
-const CI_ICO_E='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#d93a3a"/><path d="M12 7v6M12 16v1.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
-const CI_ICO_W='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20z" fill="#e8a317"/><path d="M12 9v5M12 17v1.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
-const ciPl=(n,w)=>n+' '+w+(n==1?'':'s');
-function ciTableHTML(c){
- const ws=ciColW(c.rows),tw=72+40+ws.reduce((a,b)=>a+b,0);
- const head=`<tr><th class="cir" scope="col">Row</th><th class="cis" scope="col" aria-label="Status"></th>${CI_H.map(h=>`<th scope="col">${esc(ciHdr(h))}</th>`).join('')}</tr>`;
- const body=c.rows.map(r=>{
-  const er=r.errs.length>0,wr=r.warns.length>0,bad=new Set(r.errs.map(x=>x.col)),wn=new Set(r.warns.map(x=>x.col));
-  const ic=er?CI_ICO_E:wr?CI_ICO_W:'';
-  const lab=`Row ${r.n}: ${ciPl(r.errs.length,'error')}, ${ciPl(r.warns.length,'warning')}`;
-  return `<tr class="${er?'cier':wr?'ciwr':''}"><td class="cir">${r.n}</td><td class="cis">${ic?`<button type="button" class="cii" data-n="${r.n}" aria-label="${lab}">${ic}</button>`:''}</td>${CI_H.map(h=>{const v=ciShow(h,r.rec[h]||''),k=bad.has(h)?' cie':wn.has(h)?' ciw':'';return `<td class="${k.trim()}" title="${esc(v)}">${esc(v)}</td>`}).join('')}</tr>`}).join('');
- return `<div class="lierh"><b>Imported Contacts</b><span class="cin">${c.data.length} row(s)</span></div>
- <div class="citw" role="region" aria-label="Imported Contacts" tabindex="0"><table class="cit" style="width:${tw}px"><colgroup><col style="width:72px"><col style="width:40px">${ws.map(w=>`<col style="width:${w}px">`).join('')}</colgroup><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
-}
-/* ---- popover with the issues of one row ---- */
-const CIP={row:null,t:0,mode:'',pin:false,tm:0};
-function ciPopClose(back){
- clearTimeout(CIP.tm);const p=$('ciPop'),n=CIP.row;if(p)p.remove();CIP.row=null;CIP.pin=false;CIP.mode='';
- document.querySelectorAll('.cii[aria-describedby]').forEach(b=>b.removeAttribute('aria-describedby'));
- if(back&&n!=null){const b=document.querySelector(`.cii[data-n="${n}"]`);if(b)b.focus({preventScroll:true})}
-}
-function ciPopOpen(btn,mode){
- const n=+btn.dataset.n,c=S.cimp,r=c&&c.rows.find(x=>x.n==n),dr=document.querySelector('.dr.imp');if(!r||!dr)return;
- clearTimeout(CIP.tm);if(CIP.row==n&&$('ciPop'))return;
- ciPopClose();
- const blk=(x,k)=>`<div class="cipi"><b class="${k}">${k=='e'?'Error':'Warning'}</b> · ${esc(x.col)}<div>${esc(x.msg)}</div></div>`;
- const p=document.createElement('div');p.id='ciPop';p.className='cipop';p.setAttribute('role','tooltip');
- p.innerHTML=`<div class="cipt">Row ${n}: ${r.errs.length} error(s), ${r.warns.length} warning(s)</div>`+r.errs.map(x=>blk(x,'e')).join('')+r.warns.map(x=>blk(x,'w')).join('');
- dr.appendChild(p);btn.setAttribute('aria-describedby','ciPop');
- const D=dr.getBoundingClientRect(),B=btn.getBoundingClientRect(),w=Math.min(380,D.width-32);p.style.width=w+'px';
- const h=p.offsetHeight,bl=B.left-D.left,br=B.right-D.left,bt=B.top-D.top,bb=B.bottom-D.top;let left=br+8,top=bt-4;
- if(left+w>D.width-16){left=bl-8-w;if(left<16){left=Math.max(16,Math.min(bl,D.width-16-w));top=bb+6;if(top+h>D.height-8)top=bt-h-6}}
- top=Math.max(8,Math.min(top,D.height-h-8));p.style.left=left+'px';p.style.top=top+'px';
- CIP.row=n;CIP.t=Date.now();CIP.mode=mode;CIP.pin=false;
-}
-(function(){
- const near=e=>e.target.closest&&e.target.closest('.cii,#ciPop'),btnOf=e=>e.target.closest&&e.target.closest('.cii');
- document.addEventListener('pointerover',e=>{if(e.pointerType!='mouse'||!S.cimp)return;const b=btnOf(e);if(b)ciPopOpen(b,'h');else if(e.target.closest&&e.target.closest('#ciPop'))clearTimeout(CIP.tm)});
- document.addEventListener('pointerout',e=>{if(e.pointerType!='mouse'||!near(e)||CIP.mode!='h'||CIP.pin)return;const to=e.relatedTarget;if(to&&to.closest&&to.closest('.cii,#ciPop'))return;clearTimeout(CIP.tm);CIP.tm=setTimeout(()=>{if(!CIP.pin)ciPopClose()},200)});
- document.addEventListener('focusin',e=>{const b=btnOf(e);if(b&&S.cimp)ciPopOpen(b,'f')});
- document.addEventListener('focusout',e=>{if(!btnOf(e)||!CIP.row)return;const to=e.relatedTarget;if(to&&to.closest&&to.closest('#ciPop'))return;ciPopClose()});
- document.addEventListener('click',e=>{
-  const b=btnOf(e);
-  if(b){if(CIP.row==+b.dataset.n&&$('ciPop')){if(Date.now()-CIP.t>350)ciPopClose();else CIP.pin=true}else{ciPopOpen(b,'c');CIP.pin=true}return}
-  if(CIP.row!=null&&!(e.target.closest&&e.target.closest('#ciPop')))ciPopClose();
- });
- document.addEventListener('keydown',e=>{if(e.key=='Escape'&&CIP.row!=null&&$('ciPop')){e.preventDefault();e.stopImmediatePropagation();ciPopClose(document.activeElement&&document.activeElement.classList.contains('cii'))}},true);
- window.addEventListener('scroll',e=>{if(CIP.row!=null&&e.target&&e.target.classList&&(e.target.classList.contains('bd')||e.target.classList.contains('citw')))ciPopClose()},true);
-})();
 /* ---- markup ---- */
 function ciImpHTML(){
  const c=S.cimp,proc=c.status=='proc',ok=c.status=='ok',err=c.status=='err';
  const bar=c.file?`<div class="lifile">${LI_FILE}<span class="lifn" title="${esc(c.file.name)}">${esc(c.file.name)}</span><span class="lifs">${liSize(c.file.size)}</span><button type="button" class="lirm" aria-label="Remove file" ${c.saving?'disabled':''} onclick="ciReset()">✕</button></div>`:'';
  const zone=c.file?'':`<div class="lizone" role="button" tabindex="0" aria-label="Upload an Excel file. Drag and drop it here or browse." onclick="ciBrowse()" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();ciBrowse()}">${LI_FOLDER}<div class="lizt">Drag and drop your Excel file here or</div><span class="libr">Browse Files</span><div class="lizh">Download the template, add your contacts to it and upload the same file here.</div></div>`;
  const WARN='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20z" fill="#e5352b"/><path d="M12 9v5M12 17v1.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
- const AMB='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20z" fill="#e8a317"/><path d="M12 9v5M12 17v1.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
  let st='';
  if(proc)st=`<div class="lipbox"><div class="lipt">Checking your file...</div><div class="liprog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${c.prog}"><i id="ciProg" style="width:${c.prog}%"></i></div></div>`;
  else if(err&&c.fileErr)st=`<div class="libn bad" role="alert">${WARN}<span>${esc(c.fileErr)}</span></div>`;
  else if(err){
-  st=`<div class="libn bad" role="alert">${WARN}<span>${esc(ciBanner(c))}</span></div>${ciTableHTML(c)}
+  st=`<div class="libn bad" role="alert">${WARN}<span>${esc(ciBanner(c))}</span></div>
   <div class="lierh"><b>Errors</b></div>
   <div class="lit" role="table" aria-label="Errors"><div class="lir lih" role="row"><span role="columnheader">Column</span><span role="columnheader">Row</span><span role="columnheader">Error Type</span><span role="columnheader">Description</span></div>${c.errs.map(e=>`<div class="lir" role="row"><span class="lic2" role="cell">${esc(e.col)}</span><span class="lic1" role="cell">${e.row}</span><span class="lic3" role="cell">${esc(e.type)}</span><span class="lic4" role="cell">${esc(e.msg)}</span></div>`).join('')}</div>`}
- else if(ok){
-  st=c.nwarn?`<div class="libn warn" role="status">${AMB}<span>${esc(ciBanner(c))}</span></div>`:`<div class="libn good" role="status"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2c8a3d"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(ciBanner(c))}</span></div>`;
-  st+=ciTableHTML(c)}
- return `<div class="drb" onclick="closeDrawer()"></div><div class="dr cfm lfm imp cim" role="dialog" aria-modal="true" aria-label="Import Contacts" tabindex="-1"><div class="hd"><h2>Import Contacts</h2>${XR}</div>
+ else if(ok)st=`<div class="libn good" role="status"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2c8a3d"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(ciBanner(c))}</span></div>`;
+ return `<div class="drb" onclick="closeDrawer()"></div><div class="dr cfm lfm imp" role="dialog" aria-modal="true" aria-label="Import Contacts" tabindex="-1"><div class="hd"><h2>Import Contacts</h2>${XR}</div>
  <div class="bd" ondragenter="ciDrag(event)" ondragover="ciDrag(event)" ondragleave="ciDrag(event,false)" ondrop="ciDrop(event)">
   <div class="litop"><span class="lihelp">Upload an Excel file to add multiple contacts at once.</span><button type="button" class="lilnk" onclick="ciDownload()">${LI_DL}Download Template</button></div>
   <input type="file" id="ciFile" accept=".xlsx,.xls" multiple hidden onchange="ciChosen(this)">
@@ -4187,6 +4074,7 @@ function pcBodyHTML(){
   <label class="chk"><input type="checkbox" ${S.leadImportFail?'checked':''} onchange="S.leadImportFail=this.checked;render()"> Leads: Simulate import failure</label></section>
  <section><h4>Contacts</h4>
   <label class="chk"><input type="checkbox" ${S.permContactImport===false?'':'checked'} onchange="S.permContactImport=this.checked;render()"> Contacts: Import permission</label>
+  <label class="chk"><input type="checkbox" ${S.permContactAdd===false?'':'checked'} onchange="S.permContactAdd=this.checked;render()"> Contacts: Add permission (needed to see Import)</label>
   <label class="chk"><input type="checkbox" ${S.permLeadAdd===false?'':'checked'} onchange="S.permLeadAdd=this.checked;render()"> Lead Master: Add permission (needed to create Leads from Contact import)</label>
   <label class="chk"><input type="checkbox" ${S.contactImportFail?'checked':''} onchange="S.contactImportFail=this.checked;render()"> Contacts: Simulate import failure</label>
   <label class="chk"><input type="checkbox" ${S.ciRace?'checked':''} onchange="S.ciRace=this.checked;render()"> Contacts: Create a Party after the check (Party ID RACE01, tests the live re-check)</label>
