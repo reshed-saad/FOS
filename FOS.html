@@ -1501,6 +1501,8 @@ button,.btn2,.cbtn,.nv,.inp,select{touch-action:manipulation}
 .scerr{flex:0 0 auto;padding:0 16px 10px}.scleft{justify-self:start;display:flex}
 @media(max-width:480px){.scd .scweb{display:none}}@media(min-width:481px){.scd .scmob{display:none}}
 .schelp{display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-size:13px;color:var(--ui-mut)}.schi{flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:var(--ui-mut);color:var(--ui-surface);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.schelp .schlink{display:inline;background:none;border:0;margin:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:480px){.schelp .schlink{display:block;min-height:44px;margin-top:16px;padding:0 4px 0 0;text-align:left}}
 .scfile{color:var(--primary);overflow-wrap:anywhere}
 .scperm{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:32px 8px;color:var(--ui-ink)}.scperm>.liic{width:56px;height:56px;color:var(--primary)}.scperm h3{margin:0;font-size:19px}.scperm p{margin:0;font-size:15px}.scperm .btn2{min-height:44px}
 .scload{display:flex;align-items:center;justify-content:center;padding:48px 0}.scload .lispin{width:22px;height:22px;border-color:var(--ui-line);border-top-color:var(--primary);margin-right:12px}
@@ -2862,7 +2864,7 @@ function newL(k){return {sel:[S?S.lb:'A'],q:'',cf:{},sort:k=='acts'?{k:'date',di
 function newCols(){const c={};['leads','opps','contacts','acts'].forEach(k=>c[k]={order:['branch',...COLDEFS[k].map(x=>x.k)],hidden:{}});['desig','dept','phone2','source','mby','mdate'].forEach(k=>c.contacts.hidden[k]=true);c.oppsEmb={order:COLDEFS.oppsEmb.map(x=>x.k),hidden:{}};c.leadRep={order:COLDEFS.leadRep.map(x=>x.k),hidden:{}};c.oppRep={order:COLDEFS.oppRep.map(x=>x.k),hidden:{}};c.spRep={order:COLDEFS.spRep.map(x=>x.k),hidden:{}};return c}
 function init(keep){
  const ui=keep?{roleOff:S.roleOff,calAB:S.calAB}:{roleOff:false,calAB:true};
- S={repView:{lead:true,opp:true,sales:true},numFmt:'en',permLeadUpd:true,leadSaveFail:false,permLeadImport:true,leadImportFail:false,permContactImport:true,permContactScan:scSet().perm!==false,camPerm:scSet().cam||'granted',camNone:false,scanScn:'good',contactSaveFail:false,permContactAdd:true,permLeadAdd:true,contactImportFail:false,partyVis:'branch',ciRaceEmail:'',user:1,lb:'A',screen:'landing',lp:null,det:null,data:(typeof S!='undefined'&&S&&S.data)?S.data:spLoadData(),bf:{open:null,q:''},loading:false,note:null,guide:false,drawer:null,calM:calIdx(),calDay:'',calScroll:true,calMore:null,cols:newCols(),emb:{q:''},calSel:['me'],calExp:{},calDD:false,setTab:'Lead Stage',...ui};
+ S={repView:{lead:true,opp:true,sales:true},numFmt:'en',permLeadUpd:true,leadSaveFail:false,permLeadImport:true,leadImportFail:false,permContactImport:true,camPerm:scSet().cam||'granted',camNone:false,scanScn:'good',contactSaveFail:false,permContactAdd:true,permLeadAdd:true,contactImportFail:false,partyVis:'branch',ciRaceEmail:'',user:1,lb:'A',screen:'landing',lp:null,det:null,data:(typeof S!='undefined'&&S&&S.data)?S.data:spLoadData(),bf:{open:null,q:''},loading:false,note:null,guide:false,drawer:null,calM:calIdx(),calDay:'',calScroll:true,calMore:null,cols:newCols(),emb:{q:''},calSel:['me'],calExp:{},calDD:false,setTab:'Lead Stage',...ui};
  S.L={leads:newL(),opps:newL(),contacts:newL(),acts:newL('acts'),leadRep:newL('leadRep'),oppRep:newL('oppRep'),spRep:newL('spRep')};
  iqReset();
 }
@@ -2999,8 +3001,8 @@ function listHTML(key){
  const fav=D.fav?`<button class="fb ${L.fav?'on':''}" onclick="togShowFav()">${L.fav?I.starF:I.star} Show Favorite</button>`:'';
  const am=D.mine?`<div class="allmy"><button class="${!L.mine?'on':''}" onclick="setMine(false)">All</button><button class="${L.mine?'on':''}" onclick="setMine(true)">My</button></div>`:'';
  const rng=`<button class="fb rng" onclick="rangePop(event)">${I.cal}<span>${uiRng(a)} - ${uiRng(b)}</span><span class="rcar">▼</span></button>`;
- const createOnclick=key=='contacts'?"openContactForm('add')":key=='acts'?"openActivityForm()":key=='leads'?"lfOpen('add')":key=='opps'?"opOpen('add')":key=='inq'?"iqOpen('add')":`toast('${D.create}: form opens (prototype, not built)','g')`;
- const cbtn=`<button class="cbtn" ${key=='inq'&&!iqPerm('create')?`disabled title="${esc(MSG_PERM)}"`:''} onclick="${createOnclick}">${I.plus} ${D.create}</button>`,impOff=S.permLeadImport===false;
+ const createOnclick=key=='contacts'?"S.permContactAdd===false?scPermTip(this):openContactForm('add')":key=='acts'?"openActivityForm()":key=='leads'?"lfOpen('add')":key=='opps'?"opOpen('add')":key=='inq'?"iqOpen('add')":`toast('${D.create}: form opens (prototype, not built)','g')`;
+ const cbtn=`<button class="cbtn" ${key=='inq'&&!iqPerm('create')?`disabled title="${esc(MSG_PERM)}"`:''}${key=='contacts'&&S.permContactAdd===false?` aria-disabled="true" data-vt="${esc(MSG_PERM)}" style="opacity:.5;cursor:not-allowed"`:''} onclick="${createOnclick}">${I.plus} ${D.create}</button>`,impOff=S.permLeadImport===false;
  return `<div class="ph">${key=='inq'?`<div class="iqhead"><h1>${D.title}</h1>${iqRadios()}</div>`:`<h1>${D.title}</h1>`}${key=='leads'?`<div class="phb"><button type="button" class="libtn${impOff?' off':''}" id="liImportBtn" aria-label="Import"${impOff?` aria-disabled="true" title="${esc(MSG_PERM)}"`:''} onclick="liOpenImport()">${LI_UP}<span>Import</span></button>${cbtn}</div>`:key=='contacts'?`<div class="phb">${scBtnHTML()}<button type="button" class="libtn${S.permContactImport===false?' off':''}" id="ciImportBtn" aria-label="Import"${S.permContactImport===false?` aria-disabled="true" title="${esc(MSG_PERM)}"`:''} onclick="ciOpenImport()">${LI_UP}<span>Import</span></button>${cbtn}</div>`:cbtn}</div>
  <div class="card"><div class="frow">
   <div class="search">${I.search}<input id="gs" placeholder="${D.ph}" value="${L.q.replace(/"/g,'&quot;')}" oninput="setQ(this.value)"></div>
@@ -3289,7 +3291,7 @@ function cbInput(id,v){
  if(c.cbId!=id){c.cbId=id}
  c.cbQ=v;c.cbIdx=0;
  if(id=='party'){
-  c.party=v.slice(0,100);c.partySel=false;delete c.errs.party;
+  c.party=v.slice(0,100);c.partySel=false;delete c.errs.party;if(c.scan)c.scan.auto=false;
   if(c.isNewLead&&!c.party.trim()){c.isNewLead=false;c.nl=NL0();c.cbId=null;cfRender();const el=$('cb_party');if(el)el.focus();return}
   cbSync('party');scHelpRefresh();
  }
@@ -3319,20 +3321,16 @@ function cbPick(i){
   f.set(c,x.name,x);cbClose(id);return;
  }
  delete c.errs.party;
- if(x.t=='add'){
-  const wasNew=c.isNewLead;
-  c.party=x.name;c.partyLoc='';c.partySel=false;c.isNewLead=true;c.cbId=null;
-  if(!wasNew){c.nl=NL0();c.accNL=true;scLeadFill(c,x.name)}
-  cfRender();const a=$('nl_addr');if(a)a.focus();return;
- }
+ if(x.t=='add'){scAsNewLead(c,x.name);return}
  const wasNew=c.isNewLead;
+ if(c.scan)c.scan.auto=false;
  c.party=x.name;c.partyLoc=x.loc;c.partyLeadId=x.id;c.partySel=true;c.isNewLead=false;
  if(wasNew){c.nl=NL0();c.cbId=null;cfRender()}else{$('cb_party').value=x.name;cbClose('party');scHelpRefresh()}
 }
 function cbClear(id){
  const c=CFM();
  if(id!='party'){CBF[id].set(c,'');cbClose(id);return}
- c.party='';c.partyLoc='';c.partySel=false;c.isNewLead=false;c.nl=NL0();c.errs={};c.cbId=null;
+ c.party='';c.partyLoc='';c.partySel=false;c.isNewLead=false;c.nl=NL0();c.errs={};c.cbId=null;if(c.scan)c.scan.auto=false;
  cfRender();const el=$('cb_party');if(el)el.focus();
 }
 const CF_DUP='This email is already associated with another contact.',CF_FAIL='Unable to create contact. Please try again';
@@ -3422,7 +3420,7 @@ function contactFormHTML(){
    <div class="fl"><label>Phone No. (Primary)</label><input class="inp" id="cf_phone" inputmode="tel" maxlength="20" placeholder="Enter Phone No." value="${esc(c.phone)}" oninput="this.value=cfPhone(this.value);S.cform.phone=this.value"></div>
    <div class="fl"><label>Owner<span class="rq">*</span></label>${cbField('owner')}</div>
    <div class="fl"><label>Source<span class="rq">*</span></label>${cbField('source')}</div>
-   <div class="fl full"><label>Party<span class="rq">*</span></label>${partyField}${c.scan?`<div id="scHelp">${scHelpHTML(c)}</div>`:''}</div>
+   <div class="fl full"><label>Party<span class="rq">*</span></label>${partyField}${c.scan?`<div id="scHelp" aria-live="polite">${scHelpHTML(c)}</div>`:''}</div>
   </div>
   ${nlAcc}
   <hr class="hr">
@@ -3436,14 +3434,12 @@ function contactFormHTML(){
  </div><div class="ft"><button class="btn2 g" onclick="closeDrawer()">Cancel</button><button class="btn2 p" onclick="cfSave()">Save</button></div></div>`;
 }
 /* ============ Scan Card: camera and upload, Review step, AI service adapter, form prefill, card files (names start with sc) ============ */
-const SC_MAX=10*1024*1024; // placeholder until the real service limit is tested
-const SC_MSG={fmt:'Invalid format found. Please select a JPG, JPEG or PNG image.',big:'The image is too large. Please upload an image up to 10 MB.',
- nocam:'No camera was found on this device. Please choose a photo from your device.',read:'Unable to read the Card. Please try again.',wait:'Reading the business card...'};
+const SC_MSG={nocam:'No camera was found on this device. Please choose a photo from your device.',read:'Unable to read the Card. Please try again.',wait:'Reading the business card...'};
 const scSvg=p=>`<svg class="liic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const SC_ICON=scSvg('<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/>');
 const SC_CAM=scSvg('<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>');
 const SC_GAL=scSvg('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/>');
-const SC_SCN=[['good','Good read'],['address','Card with address'],['lists','Title matches lists'],['lead','Company is an existing Lead'],['noemail','Missing email'],['dup','Duplicate email'],['nonameemail','Name and email not found'],['notcard','Not a business card'],['error','Service error'],['slow','Slow response']];
+const SC_SCN=[['good','Good read'],['address','Card with address'],['lists','Title matches lists'],['lead','Existing Lead matched'],['diffcity','Same name, different city'],['single','Single-word name'],['dup','Duplicate email'],['noemail','Missing email'],['noname','Missing name'],['nonameemail','Name and email not found'],['notcard','Not a business card'],['error','Service error'],['slow','Slow response']];
 const SC_CAMOPT=[['granted','Already allowed'],['ask','Ask on first use'],['blocked','Blocked']];
 const SC_SIDE={front:'Front Side',back:'Back Side'};
 /* Replace this function with the real call after the API test passes. files = [front] or [front, back]. Do not put credentials in this file. */
@@ -3454,12 +3450,14 @@ function scanCardService(files){
  const k=S.scanScn||'good';
  return new Promise((ok,no)=>setTimeout(()=>{
   if(k=='error')return no(new Error('mock'));
-  const lists={name:'Nadia Rahman',job_title:'Sales Executive, Business Development',company:'Northwind Freight',email:'nadia.rahman@northwind-freight.example',phone:'+880 1700 000000',address:'House 12, Road 5, Banani',city:'Dhaka',country:'Bangladesh'};
+  const lists={name:'Nadia Rahman',job_title:'Branch Manager - Sales',company:'Northwind Freight',email:'nadia.rahman@northwind-freight.example',phone:'+880 1700 000000',address:'House 12, Road 5, Banani',city:'Dhaka',country:'Bangladesh'};
   let d=lists;
   if(k=='good'||k=='address')d={name:'Rashedul Islam Saad',job_title:'Executive Customer Relationship Management',company:'WAC Logistics Limited',email:'saad@wacbangladesh.com',phone:'+88 01714 163658',website:'www.wacbangladesh.com',address:'Safura Tower (level 6), 20 Kemal Ataturk Avenue, Banani C/A',city:'Dhaka',country:'Bangladesh'};
-  if(k=='lead'){const l=scSeedLead();d={...lists,company:l?l.name:''}}
-  if(k=='noemail')d={...lists,email:''};
+  if(k=='lead'||k=='diffcity'){const l=scSeedLead();d=l?{...lists,company:l.name,city:k=='lead'?l.city:l.city=='Dubai'?'Abu Dhabi':'Dubai',country:l.country}:{...lists,company:''}}
+  if(k=='single')d={...lists,name:'Saad'};
   if(k=='dup'){const x=scSeedEmail();d={...lists,email:x?x.email:lists.email}}
+  if(k=='noemail')d={...lists,email:''};
+  if(k=='noname')d={...lists,name:''};
   if(k=='nonameemail')d={...lists,name:'',email:''};
   if(k=='notcard')d={};
   ok({...SC_BLANK,...d});
@@ -3485,7 +3483,14 @@ function scMatch(title,list){
  return best;
 }
 function scNewLead(n){return {addr:n.addr.slice(0,500),city:n.city.slice(0,100),zip:'',country:COUNTRY.find(x=>x.toLowerCase()==n.country.toLowerCase())||''}}
-/* Party gets the company text only: it behaves like typed text (no auto-select). website is ignored. */
+/* a Party is auto-selected only when Name, City and Country are all present and equal (capitals and extra spaces ignored) */
+const scSame=v=>String(v||'').trim().replace(/\s+/g,' ').toLowerCase();
+function scFindLead(d){
+ const want=[d.company,d.city,d.country].map(scSame);
+ if(want.some(v=>!v))return null;
+ return S.data.leads.find(l=>cfPartyOk(l)&&[l.name,l.city,l.country].every((v,i)=>scSame(v)==want[i]))||null;
+}
+/* website is ignored. */
 function scPrefill(d,images){
  openContactForm('add');
  const c=S.cform,w=d.name.split(/\s+/).filter(Boolean);
@@ -3494,55 +3499,71 @@ function scPrefill(d,images){
  c.desig=scMatch(d.job_title,DESIGS);c.dept=scMatch(d.job_title,DEPTS);
  c.party=d.company.slice(0,100);c.accAD=false;
  c.scan={company:c.party,nl:{addr:d.address,city:d.city,country:d.country},images};
+ const m=scFindLead(d);
+ if(m){c.party=m.name;c.partyLoc=m.loc;c.partyLeadId=m.id;c.partySel=true;c.isNewLead=false;c.scan.auto=c.scan.matched=true}
  cfRender();
+ /* fill the message just after the form appears, so the live region announces it */
+ const h=$('scHelp');if(h){h.innerHTML='';setTimeout(()=>{if(S.cform===c)scHelpRefresh()},100)}
 }
+/* shared by the dropdown "Add as a New Lead" button and the link under Party */
+function scAsNewLead(c,name){
+ const wasNew=c.isNewLead;
+ c.party=name;c.partyLoc='';c.partySel=false;c.partyLeadId=undefined;c.isNewLead=true;c.cbId=null;delete c.errs.party;
+ if(c.scan)c.scan.auto=false;
+ if(!wasNew){c.nl=NL0();c.accNL=true;scLeadFill(c,name)}
+ cfRender();const a=$('nl_addr');if(a)a.focus();
+}
+/* the link uses the company text as read from the card, not the matched Lead's name */
+function scAddLead(){const c=S.cform;if(c&&c.scan&&S.permLeadAdd!==false)scAsNewLead(c,c.scan.company.trim())}
 /* "Add <Party> as a New Lead": card address only when the Party being added is the card's company and the fields are empty */
 function scLeadFill(c,name){
  if(c.scan&&name.trim().toLowerCase()==c.scan.company.trim().toLowerCase()&&!Object.values(c.nl).some(v=>String(v).trim()))c.nl=scNewLead(c.scan.nl);
 }
-/* helper line under Party: only while the card's company text is there and not yet resolved */
+/* message under Party after a scan: A = auto-selected, B = no match, otherwise nothing. The link needs Lead Add permission. */
 function scHelpHTML(c){
- const co=c.scan&&c.scan.company.trim().toLowerCase();
- if(!co||c.partySel||c.isNewLead||c.party.trim().toLowerCase()!=co)return '';
- return `<div class="schelp"><span class="schi" aria-hidden="true">i</span><span>Select matching Party from the list or Add as a New Lead</span></div>`;
+ if(!c.scan||c.isNewLead)return '';
+ const can=S.permLeadAdd!==false,co=c.scan.company.trim().toLowerCase();
+ const link='<button type="button" class="schlink" onclick="scAddLead()">Add as a New Lead</button>';
+ let t='';
+ if(c.scan.auto&&c.partySel)t=can?'Matching Party selected. Not this one? '+link:'Matching Party selected.';
+ else if(!c.scan.matched&&!c.partySel&&co&&c.party.trim().toLowerCase()==co)t=can?'No matching Party found. Select from the list or '+link:'No matching Party found. Select from the list.';
+ return t?`<div class="schelp"><span class="schi" aria-hidden="true">i</span><span>${t}</span></div>`:'';
 }
 function scHelpRefresh(){const c=S.cform,e=$('scHelp');if(e&&c&&c.scan)e.innerHTML=scHelpHTML(c)}
 /* ---- permission and prototype switches (kept across reload) ---- */
 function scSet(){try{return JSON.parse(localStorage.getItem('fos.main.scan'))||{}}catch(e){return {}}}
-function scStore(){try{localStorage.setItem('fos.main.scan',JSON.stringify({perm:S.permContactScan!==false,cam:S.camPerm}))}catch(e){}}
-const scOff=()=>S.permContactScan===false;
-function scSetPerm(v){
- S.permContactScan=v;scStore();
- if(!v&&S.drawer&&S.drawer.type=='scanCard')closeDrawer(true);
- render();
-}
+function scStore(){try{localStorage.setItem('fos.main.scan',JSON.stringify({cam:S.camPerm}))}catch(e){}}
+/* Scan Card follows Contacts -> Add (the same switch as Create Contact) */
+const scOff=()=>S.permContactAdd===false;
+/* a blocked click or tap shows the permission tooltip (hover and keyboard focus already do) */
+function scPermTip(el){if(el)el.dispatchEvent(new FocusEvent('focusin',{bubbles:true}))}
 function scSetCam(v){S.camPerm=v;scStore();render()}
 /* ---- button: opens the drawer at once on the camera step ---- */
-function scBtnHTML(){const off=scOff();return `<button type="button" class="libtn${off?' off':''}" id="scanCardBtn" aria-label="Scan Card"${off?` aria-disabled="true" data-vt="${esc(MSG_PERM)}"`:''} onclick="scOpenCamera()">${SC_ICON}<span>Scan Card</span></button>`}
+function scBtnHTML(){const off=scOff();return `<button type="button" class="libtn${off?' off':''}" id="scanCardBtn" aria-label="Scan Card"${off?` aria-disabled="true" data-vt="${esc(MSG_PERM)}"`:''} onclick="scOpenCamera(this)">${SC_ICON}<span>Scan Card</span></button>`}
 /* ---- drawer state ---- */
 let SC_STREAM=null,SC_URLS=[],SC_PICK=null;
 const scNewScan=()=>({step:'camera',side:'front',front:null,back:null,run:0,cam:0,live:'',camOk:false,ask:false,err:''});
+function scDrop(c,side){const im=c[side];if(im){URL.revokeObjectURL(im.url);SC_URLS=SC_URLS.filter(u=>u!=im.url)}c[side]=null}
 const scImg=(file,src)=>{const url=URL.createObjectURL(file);SC_URLS.push(url);return {file,url,src,name:file.name,type:file.type,size:file.size}};
 const scLive=()=>S.drawer&&S.drawer.type=='scanCard'?S.scan:null;
 function scShow(){renderDrawer();const d=document.querySelector('.dr.scd');if(d&&!d.contains(document.activeElement))d.focus({preventScroll:true})}
-function scOpenCamera(){
- if(scOff())return;
+function scOpenCamera(el){
+ if(scOff()){scPermTip(el);return}
  S.scan=scNewScan();S.drawer={type:'scanCard'};S.pop=null;render();scCamera('front');
 }
 /* ---- file picker: ONE image (one hidden input outside the drawer) ---- */
 function scPick(side){
  SC_PICK={side,scan:scLive()};
  let i=$('scFile');
- if(!i){i=document.createElement('input');i.type='file';i.id='scFile';i.accept='.jpg,.jpeg,.png';i.hidden=true;i.onchange=()=>scChosen(i);document.body.appendChild(i)}
+ if(!i){i=document.createElement('input');i.type='file';i.id='scFile';i.accept='.jpg,.jpeg,.png,image/jpeg,image/png';i.hidden=true;i.onchange=()=>scChosen(i);document.body.appendChild(i)}
  i.value='';i.click();
 }
 const scTypeOk=f=>/\.(jpe?g|png)$/i.test(f.name)&&['image/jpeg','image/png'].includes(f.type);
 function scChosen(el){
  const f=el.files&&el.files[0],p=SC_PICK;el.value='';
  if(!f||scOff()||!p||!p.scan||scLive()!==p.scan)return;
- if(!scTypeOk(f))return toast(SC_MSG.fmt,'r');
- if(f.size>SC_MAX)return toast(SC_MSG.big,'r');
- const c=p.scan;c[p.side]=scImg(f,'up');scReview(c);
+ if(!scTypeOk(f))return; // the picker only offers JPG, JPEG and PNG; anything else (for example "All files") is ignored without a message
+ const c=p.scan;scDrop(c,p.side);c[p.side]=scImg(f,'up');scReview(c);
 }
 function scReview(c){c.cam++;c.live='';c.ask=false;c.err='';c.step='review';scShow()}
 /* ---- camera ---- */
@@ -3599,15 +3620,14 @@ function scCapture(){
  const id=++c.cam,b0=$('scCap');if(b0)b0.disabled=true;
  cv.toBlob(b=>{
   if(!b||scLive()!==c||c.cam!=id)return;
-  if(b.size>SC_MAX){toast(SC_MSG.big,'r');return scStart(c)}
-  c[c.side]=scImg(new File([b],`card-${c.side}.jpg`,{type:'image/jpeg'}),'cam');scReview(c);
+  scDrop(c,c.side);c[c.side]=scImg(new File([b],`card-${c.side}.jpg`,{type:'image/jpeg'}),'cam');scReview(c);
  },'image/jpeg',0.92);
 }
 /* ---- Review step ---- */
 function scBack(){const c=scLive();if(!c)return;if(c.front||c.back)scReview(c);else closeDrawer()}
 function scRetake(side){const c=scLive();if(!c||!c[side])return;c.err='';if(c[side].src=='up'){scShow();return scPick(side)}scCamera(side)}
 function scAddBack(){scCamera('back')}
-function scRemoveBack(){const c=scLive();if(!c)return;c.back=null;c.err='';scShow()}
+function scRemoveBack(){const c=scLive();if(!c)return;scDrop(c,'back');c.err='';scShow()}
 /* the stored copy: longest side 1280 px, JPEG 0.7 */
 async function scShrink(file){
  try{
@@ -3627,7 +3647,7 @@ function scProceed(){
  scanCardService(imgs.map(i=>i.file)).then(async raw=>{
   if(!live())return;
   const d=scanAdapt(raw);
-  if(!d.name&&!d.email)return fail();
+  if(!d.name||!d.email)return fail(); // success needs both a name and an email
   const images=[];
   for(const i of imgs)images.push({file:i.file,source:i.src,name:i.name,mime:i.type,size:i.size,data:await scShrink(i.file)});
   if(!live())return;
@@ -3696,7 +3716,6 @@ function scDrawerHTML(){
 function scPcHTML(){
  const sel=(id,opts,cur,on)=>`<select id="${id}" onchange="${on}">${opts.map(([k,l])=>`<option value="${k}" ${cur==k?'selected':''}>${l}</option>`).join('')}</select>`;
  return `<section><h4>Scan Card</h4>
-  <label class="chk"><input type="checkbox" ${scOff()?'':'checked'} onchange="scSetPerm(this.checked)"> Contact → Scan Card permission</label>
   <label class="col">Camera permission (simulated)${sel('scCamPerm',SC_CAMOPT,S.camPerm,'scSetCam(this.value)')}</label>
   <label class="chk"><input type="checkbox" ${S.camNone?'checked':''} onchange="S.camNone=this.checked;render()"> Simulate no camera found</label>
   <label class="col">Scan result (simulated)${sel('scScn',SC_SCN,S.scanScn,'S.scanScn=this.value;render()')}</label>
@@ -5578,7 +5597,7 @@ function pcBodyHTML(){
   <label class="chk"><input type="checkbox" ${S.leadImportFail?'checked':''} onchange="S.leadImportFail=this.checked;render()"> Leads: Simulate import failure</label></section>
  <section><h4>Contacts</h4>
   <label class="chk"><input type="checkbox" ${S.permContactImport===false?'':'checked'} onchange="S.permContactImport=this.checked;render()"> Contacts: Import permission</label>
-  <label class="chk"><input type="checkbox" ${S.permContactAdd===false?'':'checked'} onchange="S.permContactAdd=this.checked;render()"> Contacts: Add permission (not used by Import)</label>
+  <label class="chk"><input type="checkbox" ${S.permContactAdd===false?'':'checked'} onchange="S.permContactAdd=this.checked;if(!this.checked&&S.drawer&&S.drawer.type=='scanCard')closeDrawer(true);render()"> Contacts: Add permission (Create Contact and Scan Card; not used by Import)</label>
   <label class="chk"><input type="checkbox" ${S.permLeadAdd===false?'':'checked'} onchange="S.permLeadAdd=this.checked;render()"> Lead Master: Add permission (needed to create Leads from the Contact form and import)</label>
   <label class="chk"><input type="checkbox" ${S.contactImportFail?'checked':''} onchange="S.contactImportFail=this.checked;render()"> Contacts: Simulate import failure</label>
   <label class="chk"><input type="checkbox" ${S.ciRace?'checked':''} onchange="S.ciRace=this.checked;render()"> Contacts: Create a Party after the check (Party ID RACE01, tests the live re-check)</label>
