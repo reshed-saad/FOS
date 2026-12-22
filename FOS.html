@@ -1675,6 +1675,12 @@ button,.btn2,.cbtn,.nv,.inp,select{touch-action:manipulation}
  #lp .lp-arow{flex-wrap:nowrap}}
 #side .sblogo,#side .sbname{cursor:pointer}.dr.cfm.eml{width:760px;max-width:100vw}@media(max-width:768px){.dr.cfm.eml{width:100vw}}
 .eml .inp.ro,.eml .inp:disabled{background:var(--ui-soft);color:var(--ui-ink);cursor:not-allowed}.eml .emlh{display:flex;align-items:center;justify-content:space-between;gap:10px}.eml .emlx{display:flex;gap:12px}.eml .emlk{background:none;border:0;color:var(--blue);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:2px 0;min-height:24px}.eml .mch.bad{background:var(--ui-soft);color:#b42323;box-shadow:inset 0 0 0 1px #e03131}.eml .emh{color:var(--mut);font-size:12.5px;margin-top:4px}.eml .mfd{padding-right:10px}
+.rbtn.emlb.emdis,.dr .hd .hdsend.emdis{opacity:.5;cursor:not-allowed}
+.eml .mfd{position:relative}.eml .emclr{position:absolute;right:10px;top:10px;width:22px;height:22px;border:0;border-radius:50%;background:#e5e8ee;color:#444;font-size:11px;cursor:pointer;padding:0;line-height:22px}
+.eml .mfd:has(.mch) input::placeholder{color:transparent}.eml .emnr{background:#fdecec;border:1px solid #f3b8b8;border-radius:4px;padding:8px 12px}
+.eml .emsj{min-height:40px;height:auto;line-height:1.5;padding:8px 12px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;outline:none}.eml .emsj:empty::before{content:attr(data-ph);color:#98a0b0;pointer-events:none}
+.eml .emaddb{align-self:flex-start;margin-top:6px;border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:6px;font:inherit;font-size:13.5px;font-weight:600;padding:6px 12px;min-height:34px;cursor:pointer}
+.tplsub{display:block;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}tr.tplr{cursor:pointer}
 .rbtn.emlb{display:inline-flex;align-items:center;gap:6px}.rbtn.emlb svg{width:14px;height:14px}
 .eml .emw{position:relative;min-width:0}.eml .emtb{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:4px 6px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--ui-surface)}
 .eml .emb{height:32px;min-width:32px;border:0;background:none;border-radius:6px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:0 6px;font:inherit;font-size:14px}.eml .emb:hover{background:var(--ui-soft)}.eml .emb.on{background:var(--ui-soft);color:var(--nav)}.eml .emb:disabled{opacity:.4;cursor:default;background:none}.eml .emb svg{width:16px;height:16px;flex:0 0 auto}.eml .emb .emch{width:9px;height:6px}
@@ -2067,7 +2073,7 @@ function spSaveSet(){try{localStorage.setItem('fos.ui2.set',JSON.stringify(SPSET
 function spSaveNow(){if(typeof S=='undefined'||!S||!S.data)return;try{localStorage.setItem('fos.ui2.data',JSON.stringify(S.data));localStorage.setItem('fos.ui2.ver',String(SP_VER))}catch(e){}spSaveSet()}
 function spSaveSoon(){clearTimeout(spSaveSoon.t);spSaveSoon.t=setTimeout(spSaveNow,30)}
 /* schema version of the saved data ("fos.ui2.ver"). 2 = Estimated Profit saved as the number eprofit. 4 = list Quotations (S.data.quotations), user Branch (SPSET.ub). */
-const SP_VER=11; // 11 = Email Template: party/to/cc/bcc removed from templates. 10 = dashboard demo records keyed by S.data.dbDemo; SPSET.db is {view,rates,demo} (FMS-20414). 9 = new collection S.data.emailTemplates (Sales > Settings > Email Template). 8 = browsers holding older saved records are reloaded with the CRM TEST DATA records (blank flag cleared). 7 = stage lists reseeded. // 6 = Sales > Settings stage store "fos.ui2.stg" (own key, not in S.data). 7 = stage lists reseeded from the settings screenshots, records remapped (stgRemap), Activity Reminder defaults in the store
+const SP_VER=12; // 12 = Email feature final (FMS-20581): templates are branch-wise (branch, createdOn, modifiedOn), email log fields renamed. 11 = Email Template: party/to/cc/bcc removed from templates. 10 = dashboard demo records keyed by S.data.dbDemo; SPSET.db is {view,rates,demo} (FMS-20414). 9 = new collection S.data.emailTemplates (Sales > Settings > Email Template). 8 = browsers holding older saved records are reloaded with the CRM TEST DATA records (blank flag cleared). 7 = stage lists reseeded. // 6 = Sales > Settings stage store "fos.ui2.stg" (own key, not in S.data). 7 = stage lists reseeded from the settings screenshots, records remapped (stgRemap), Activity Reminder defaults in the store
 function spMigrate(d){
  let v=1;try{v=+localStorage.getItem('fos.ui2.ver')||1}catch(e){}
  try{
@@ -2083,7 +2089,13 @@ function spMigrate(d){
     if(!x.oppId)x.oppId=o.id;if(!x.branch)x.branch=o.branch;if(x.quotationNo===undefined)x.quotationNo=''})});
   if(!Array.isArray(d.emails))d.emails=[];
   d.emailTemplates=Array.isArray(d.emailTemplates)?d.emailTemplates.filter(x=>x&&typeof x=='object'):tplSeed();
-  d.emailTemplates.forEach(x=>{['party','to','cc','bcc'].forEach(k=>{delete x[k]})}); // v10: templates no longer hold Party / To / Cc / Bcc
+  d.emailTemplates.forEach(x=>{['party','to','cc','bcc','attachments'].forEach(k=>{delete x[k]});
+   if(!x.branch)x.branch='A';if(!x.createdBy)x.createdBy='Sara Khan';if(!x.createdOn)x.createdOn=x.createdInstant||'2026-09-08T03:53:00.000Z';
+   if(!x.modifiedBy)x.modifiedBy='--';if(!x.modifiedOn)x.modifiedOn=x.modifiedInstant||'--';delete x.createdInstant;delete x.modifiedInstant;if(x.subject==null)x.subject='';if(x.bodyHtml==null)x.bodyHtml=''}); // v10/v11: no Party/To/Cc/Bcc/Attachments; branch-wise
+  if(v<12){const sd=tplSeed();sd.forEach(n=>{const o=d.emailTemplates.find(x=>x.id==n.id);if(!o)d.emailTemplates.push(n);else if(o.modifiedBy=='--')Object.assign(o,n)})} // v12: seed templates without merge fields + the other-branch demo template
+  (d.emails||[]).forEach(m=>{if(!m||typeof m!='object')return;if(m.fromEmail===undefined)m.fromEmail=m.from||'';if(m.body===undefined)m.body=m.bodyHtml||'';if(!m.sentAt)m.sentAt=m.sentInstant||m.createdInstant||'';
+   if(!m.status)m.status='Sent';if(!m.screenName)m.screenName='Lead Details';if(!m.action)m.action='Send Email';if(!m.user)m.user=m.createdBy||'';if(!m.branch)m.branch='A';if(!m.senderDisplay)m.senderDisplay=m.fromEmail;
+   if(Array.isArray(m.attachments))m.attachments=m.attachments.map(a=>({name:a.name}))})
   if(!Array.isArray(d.inquiries))d.inquiries=iqSeed();
   d.inquiries=d.inquiries.filter(x=>x&&typeof x=='object');
   if(v<7||v<8){try{STGS=stgSeed();STG.q={};STG.f={};STG.rf={};stgSave();stgRemap(d)}catch(e){}} // v7: reseed the stage store and remap lead / opportunity / activity records onto it
@@ -2152,11 +2164,13 @@ function lfSeedExtra(leads){
 /* Email Template seed rows (also restored by every reset); a function so spMigrate can call it at any point of start-up */
 function tplSeed(){
  const rr=(a,b)=>`<tr><td><strong>${a}</strong></td><td><br></td><td><strong>${b}</strong></td><td><br></td></tr>`;
+ const mk=(i,br,n,sj,b)=>({id:'TPL'+i,branch:br,name:n,subject:sj,bodyHtml:b,createdBy:'Sara Khan',createdOn:'2026-09-08T03:53:00.000Z',modifiedBy:'--',modifiedOn:'--'}); // Tuesday, September 8, 2026 at 9:53:00 AM GMT+06:00
  return [
-  ['Introduction','Introduction from {{Owner}}, FREIGHTOSCOPE','<p>Dear {{Contact Name}},</p><p>Thank you for your interest. I would like to introduce our freight services and understand your requirements for {{Company}}.</p><p>Best regards,<br>{{Owner}}</p>'],
-  ['Follow-up','Following up on our conversation','<p>Dear {{Contact Name}},</p><p>I am following up on our recent discussion with {{Company}}. Please let me know a suitable time to speak.</p><p>Best regards,<br>{{Owner}}</p>'],
-  ['Rate Offer','Rate offer for {{Company}}','<p>Dear {{Contact Name}},</p><p>Please find our offer below.</p><table border="1"><tbody>'+rr('Mode','Origin')+rr('Destination','Incoterm')+rr('Valid From','Expiry Date')+rr('Gross Weight','Commodities')+'</tbody></table><p><strong>Terms and Conditions:</strong></p><p>We appreciate your consideration of our offer in advance.</p><p>Best regards,<br>{{Owner}}</p>']
- ].map((x,i)=>({id:'TPL'+(i+1),name:x[0],subject:x[1],bodyHtml:x[2],attachments:[],createdBy:'Sara Khan',createdInstant:'2026-09-08T03:53:00.000Z',modifiedBy:'',modifiedInstant:''})); // Tuesday, September 8, 2026 at 9:53:00 AM GMT+06:00
+  mk(1,'A','Introduction','Introduction to our freight services','<p>Dear Sir/Madam,</p><p>Thank you for your interest. I would like to introduce our freight services and understand your shipping requirements.</p><p>Best regards</p>'),
+  mk(2,'A','Follow-up','Following up on our conversation','<p>Dear Sir/Madam,</p><p>I am following up on our recent discussion. Please let me know a suitable time to speak.</p><p>Best regards</p>'),
+  mk(3,'A','Rate Offer','Rate offer for your shipment','<p>Dear Sir/Madam,</p><p>Please find our offer below.</p><table border="1"><tbody>'+rr('Mode','Origin')+rr('Destination','Incoterm')+rr('Valid From','Expiry Date')+rr('Gross Weight','Commodities')+'</tbody></table><p><strong>Terms and Conditions:</strong></p><p>We appreciate your consideration of our offer in advance.</p><p>Best regards</p>'),
+  mk(4,'B','Other Branch Demo','Welcome from our partner branch','<p>Dear Sir/Madam,</p><p>This template belongs to another branch and is shown only when that branch is selected.</p><p>Best regards</p>')
+ ];
 }
 function seed(){
  const BRN=CRMDB.branch,br=o=>BRN[o]||'A';
@@ -2287,7 +2301,7 @@ const COLDEFS={
   {k:'mby',t:'Modified By',v:r=>r.mby||r.by},
   {k:'mdate',t:'Last Modified',w:240,v:r=>ldd(r.md||r.d),sv:r=>r.md||r.d}],
  acts:[
-  {k:'title',t:'Title',v:r=>r.title,link:1,w:260},
+  {k:'title',t:'Title',v:r=>r.title,h:r=>dash(r.title)+(emvEntry(r)?emvBtn(`event.stopPropagation();emvOpen('${r.id}','list')`,'sm'):''),link:1,w:260},
   {k:'type',t:'Activity Type',v:r=>r.type,h:r=>`<span class="pill" style="background:${typeClr[r.type][0]}">${typeClr[r.type][1]} ${r.type}</span>`},
   {k:'date',t:'Activity Date',w:380,v:r=>ldt(r.startInstant),sv:r=>r.startInstant},
   {k:'rem',t:'Reminder Date & Time',w:380,v:r=>r.reminderInstant?ldt(r.reminderInstant):'',sv:r=>r.reminderInstant||'9999'},
@@ -2608,7 +2622,7 @@ const PC2={open:{},err:{}};
 /* Reset all data: every "fos.ui2." key is removed and the sample data comes back (Test Date, users, rates, ticks and the blank flag are cleared too) */
 function spResetAll(){
  try{Object.keys(localStorage).filter(k=>k.startsWith('fos.ui2.')).forEach(k=>localStorage.removeItem(k))}catch(e){}
- SPSET.users=[...SP_USERS0];SPSET.me=SP_USERS0[0];SPSET.ub={};SPSET.testDate='';SPSET.delCount=false;SPSET.inqPerm={view:true,create:true,edit:true,del:true};SPSET.emlPerm={send:true};SPSET.emlFail=false;SPSET.cur={};SPSET.manual={};ME=SPSET.me;spApplyUsers();
+ SPSET.users=[...SP_USERS0];SPSET.me=SP_USERS0[0];SPSET.ub={};SPSET.testDate='';SPSET.delCount=false;SPSET.inqPerm={view:true,create:true,edit:true,del:true};SPSET.emlPerm={send:true};SPSET.smtp='user';SPSET.emlFail=false;SPSET.cur={};SPSET.manual={};ME=SPSET.me;spApplyUsers();
  DEMO.device='';DEMO.home='';DEMO.now='';DEMO.sim=false;
  try{STGS=stgSeed();STG.ed=null;STG.re=null;STG.q={};STG.f={};STG.rf={};stgSync()}catch(e){}
  S.data=seed();try{stgRemap(S.data)}catch(e){}
@@ -2672,7 +2686,8 @@ function spPcHTML(){
   
   ${spRateTable('tab','Currencies tab rates')}${spRateTable('xt','External Exchange Rate rates')}`)+
  spPcBlock('inqp','Inquiry permissions',['view|Inquiry View','create|Inquiry Create','edit|Inquiry Edit','del|Inquiry Delete'].map(x=>{const [k,l]=x.split('|');return `<label class="chk"><input type="checkbox" ${iqPerm(k)?'checked':''} onchange="SPSET.inqPerm.${k}=this.checked;spSaveSet();render()"> ${l}</label>`}).join(''))+
- spPcBlock('emlp','Email permissions',`<label class="chk"><input type="checkbox" ${emlOK()?'checked':''} onchange="SPSET.emlPerm.send=this.checked;spSaveSet();render()"> Email Send</label>`)+
+ spPcBlock('emlp','Send Email permission',`<label class="col">Send Email permission<select onchange="emPermSet(this.value=='on')"><option value="on" ${emlOK()?'selected':''}>On</option><option value="off" ${emlOK()?'':'selected'}>Off</option></select></label>`)+
+ spPcBlock('emsm','Email SMTP setup',`<label class="col">Email SMTP setup<select onchange="SPSET.smtp=this.value;spSaveSet()"><option value="user" ${SPSET.smtp=='user'?'selected':''}>User SMTP override</option><option value="branch" ${SPSET.smtp=='branch'?'selected':''}>Branch SMTP</option><option value="none" ${SPSET.smtp=='none'?'selected':''}>No SMTP</option></select></label>`)+
  spPcBlock('emlf','Email simulation',`<label class="chk"><input type="checkbox" ${SPSET.emlFail?'checked':''} onchange="SPSET.emlFail=this.checked;spSaveSet()"> Simulate email send failure</label>`)+
  spPcBlock('testdata','Test data',`<button class="btn" onclick="spConfirm('Confirm Action','Reset the prototype with the test data records? Current records and stage settings will be replaced.','Cancel','Reset',spTestReset)">Reset</button><button class="btn spdng" onclick="spConfirm('Confirm Action','Remove all the records? This cannot be undone.','Cancel','Remove',spHardReset)">Remove</button>`)+
  spPcBlock('reset','Reset',`<button class="btn" onclick="spConfirm('Confirm Action','Reset all data to the sample data and clear the test settings?','Cancel','Reset',spResetAll)">Reset all data</button>`)+
@@ -3104,7 +3119,7 @@ function doAct(kind,id,a,fromCal){
   return}
  const br=(kind=='act'&&S.screen=='oppD')?find('opps',S.det.id).branch:r.branch;
  if(kind=='act'&&a=='Edit'&&br!==S.lb&&S.roleOff){toast(MSG_PERM,'r');return}
- if(kind=='contact'&&a=='Send Email'){emcOpen(id,'row');return}
+ if(kind=='contact'&&a=='Send Email'){emcOpen(id,S.screen=='leadD'?'leadtab':'row');return}
  if(kind=='contact'&&a=='Edit'){
   if(br!==S.lb){toast(MSG_BLOCK,'r');return}
   openContactForm('edit',id);return
@@ -3113,7 +3128,7 @@ function doAct(kind,id,a,fromCal){
   if(br!==S.lb){toast(MSG_BLOCK,'r');return}
   openActivityForm(a=='Edit'?'edit':'dup',id);return
  }
- if(kind=='act'&&a=='Delete'){if(guard(br,'Delete Activity')){const ex=find('acts',id);if(ex&&ex.auto&&ex.emailId&&Date.parse(ex.startInstant)>nowMs())S.data.emails=(S.data.emails||[]).filter(m=>m.id!==ex.emailId);S.data.acts=S.data.acts.filter(x=>x.id!==id);remUpsert({id});S.drawer=null;render()}return}
+ if(kind=='act'&&a=='Delete'){if(guard(br,'Delete Activity')){S.data.acts=S.data.acts.filter(x=>x.id!==id);remUpsert({id});S.drawer=null;render()}return}
  if(kind=='lead'&&a=='Edit'){lfEdit(id);return}
  if(kind=='lead'&&(a=='Deactivate'||a=='Activate')){leadToggle(id);return}
  if(kind=='opp'&&a=='Edit'){opEdit(id);return}
@@ -3173,8 +3188,8 @@ function closeDrawer(force){if(S.drawer&&S.drawer.type=='emailView'){emvClose();
  if(S.eform&&S.drawer&&S.drawer.type=='emailForm'){if(S.eform.saving)return;if(force!==true&&eDirty()){caAsk();return}}
  if(S.tform&&S.drawer&&S.drawer.type=='tplForm'){if(S.tform.saving)return;if(force!==true&&tplDirty()){caAsk();return}}
  const wasScan=!!(S.scan&&S.drawer&&S.drawer.type=='scanCard');if(wasScan)S.scan.run++;S.scan=null;
- const ev=S.eform&&S.drawer&&S.drawer.type=='emailForm'&&S.eform.origin=='view'?S.eform.contactId:'',tv=S.tform&&S.drawer&&S.drawer.type=='tplForm'&&S.tform.fromView&&S.tform.id&&tplList().some(x=>x.id==S.tform.id)?S.tform.id:'',lr=(S.lform||S.oform||S.iform||{}).ret,wasImp=!!(S.imp&&S.drawer&&S.drawer.type=='impLeads'),wasCi=!!(S.cimp&&S.drawer&&S.drawer.type=='impContacts');
- clearTimeout(T.pb);if(CA.open){CA.open=false;CA.ret=null;caRender()}S.drawer=tv?{type:'tplView',id:tv}:ev&&find('contacts',ev)?{type:'contact',id:ev}:null;S.cform=null;S.aform=null;S.eform=null;S.tform=null;S.lform=null;S.oform=null;S.iform=null;S.imp=null;S.cimp=null;S.colDraft=null;render();if(lr&&lr.isConnected&&lr.focus)lr.focus({preventScroll:true});if(wasImp)setTimeout(()=>{const b=$('liImportBtn');if(b)b.focus({preventScroll:true})},0);if(wasCi)setTimeout(()=>{const b=$('ciImportBtn');if(b)b.focus({preventScroll:true})},0);if(wasScan)setTimeout(()=>{const b=$('scanCardBtn');if(b)b.focus({preventScroll:true})},0)}
+ const ev=S.eform&&S.drawer&&S.drawer.type=='emailForm'&&S.eform.origin=='view'?S.eform.contactId:'',lr=(S.lform||S.oform||S.iform||{}).ret,wasImp=!!(S.imp&&S.drawer&&S.drawer.type=='impLeads'),wasCi=!!(S.cimp&&S.drawer&&S.drawer.type=='impContacts');
+ clearTimeout(T.pb);if(CA.open){CA.open=false;CA.ret=null;caRender()}S.drawer=ev&&find('contacts',ev)?{type:'contact',id:ev}:null;S.cform=null;S.aform=null;S.eform=null;S.tform=null;S.lform=null;S.oform=null;S.iform=null;S.imp=null;S.cimp=null;S.colDraft=null;render();if(lr&&lr.isConnected&&lr.focus)lr.focus({preventScroll:true});if(wasImp)setTimeout(()=>{const b=$('liImportBtn');if(b)b.focus({preventScroll:true})},0);if(wasCi)setTimeout(()=>{const b=$('ciImportBtn');if(b)b.focus({preventScroll:true})},0);if(wasScan)setTimeout(()=>{const b=$('scanCardBtn');if(b)b.focus({preventScroll:true})},0)}
 function renderDrawer(){$('drawer').innerHTML=drawerHTML();remInert();if(emOn())edInit();scSync()}
 function remInert(){const c=S.aform;if(!c||!S.drawer||S.drawer.type!='actForm')return;const pst=remPast(c);['af_rb','af_rd'].forEach(id=>{const e=$(id);if(e)[...e.children].forEach(x=>{if(x.tagName!='LABEL')x.inert=pst})})}
 /* ============ FMS-18868: Contact Add/Edit form, Party field inline Lead creation ============ */
@@ -5019,7 +5034,7 @@ function drawerHTML(){
  if(d.type=='scanCard')return scDrawerHTML();
  if(d.type=='contact'){
   const r=find('contacts',d.id),sp=r.n.indexOf(' '),fn=sp<0?r.n:r.n.slice(0,sp),ln=sp<0?'':r.n.slice(sp+1);
-  return `<div class="drb" onclick="closeDrawer()"></div><div class="dr"><div class="hd"><h2>View Contact</h2><div class="hdr"><button class="hdsend" aria-label="Send Email" title="Send Email" onclick="emcOpen('${r.id}','view')">${I.mail} Send Email</button>${XR}</div></div><div class="bd"><div class="g2">${fl('First Name',fn,'',{req:1})}${fl('Last Name',ln,'',{req:1})}${fl('Email',r.email,'',{req:1})}${fl('Phone No. (Primary)',r.phone=='--'?'':r.phone,'Enter Phone No.')}${fl('Owner',r.owner=='--'?'':r.owner,'',{req:1,sel:1})}${fl('Source','Advertisement','',{req:1,sel:1})}${fl('Party',r.party,'',{req:1,sel:1})}</div><hr class="hr"><div class="acc">Additional Details<span>⌄</span></div><div class="g2">${fl('Notes','','Enter Notes',{full:1,area:1})}</div></div><div class="ft"><button class="btn2 g" onclick="closeDrawer()">Cancel</button><button class="btn2 p" onclick="doAct('contact','${r.id}','Edit')">Edit</button></div></div>`}
+  return `<div class="drb" onclick="closeDrawer()"></div><div class="dr"><div class="hd"><h2>View Contact</h2><div class="hdr"><button class="hdsend${emDis()}" aria-label="Send Email" title="${emTip()}" onclick="emcOpen('${r.id}','view')">${I.mail} Send Email</button>${XR}</div></div><div class="bd"><div class="g2">${fl('First Name',fn,'',{req:1})}${fl('Last Name',ln,'',{req:1})}${fl('Email',r.email,'',{req:1})}${fl('Phone No. (Primary)',r.phone=='--'?'':r.phone,'Enter Phone No.')}${fl('Owner',r.owner=='--'?'':r.owner,'',{req:1,sel:1})}${fl('Source','Advertisement','',{req:1,sel:1})}${fl('Party',r.party,'',{req:1,sel:1})}</div><hr class="hr"><div class="acc">Additional Details<span>⌄</span></div><div class="g2">${fl('Notes','','Enter Notes',{full:1,area:1})}</div></div><div class="ft"><button class="btn2 g" onclick="closeDrawer()">Cancel</button><button class="btn2 p" onclick="doAct('contact','${r.id}','Edit')">Edit</button></div></div>`}
 const r=find('acts',d.id),ty=r.type;
  const dur=`<div class="fl"><label>Duration</label><div class="dur"><div class="fi2"><span class="ph2">HH</span></div><b>h</b><div class="fi2"><span class="ph2">MM</span></div><b>m</b></div></div>`;
  const row2=ty=='Call'?`${vdt(r)}${dur}${fl('Remind before',remLabel(r),'',{sel:1})}${fl('Reminder Date and Time',r.reminderInstant?formatInZone(r.reminderInstant,devId(),'full'):'','',{zi:ziIcon('',r.reminderInstant?Date.parse(r.reminderInstant):'')})}${fl('Direction','Outgoing','',{sel:1})}${fl('Purpose','','Select Call Purpose',{sel:1})}${fl('Outcome','','Select Call Outcome',{sel:1})}${fl('Status',r.status,'',{req:1,sel:1})}`
@@ -5046,11 +5061,10 @@ function emvBody(html){
  return o.innerHTML}
 function emvHTML(){
  const d=S.drawer,a=find('acts',d.id),e=emvEntry(a);if(!e)return '';
- const chips=(l,v)=>v&&v.length?`<div class="fl full"><label>${l}</label><div class="fi2 vch">${v.map(x=>`<span class="vchip">${esc(x)}</span>`).join('')}</div></div>`:'';
- const sch=e.mode=='Scheduled',inst=sch?(e.scheduledInstant||e.sentInstant):(e.sentInstant||e.createdInstant);
+ const chips=(l,v)=>`<div class="fl full"><label>${l}</label><div class="fi2 vch">${(v||[]).map(x=>`<span class="vchip">${esc(x)}</span>`).join('')}</div></div>`;
  const at=e.attachments||[];
- const att=`<div class="fl full"><label>Attachments</label>${at.length?`<div class="tw emat"><table class="t table table-nowrap custom-table"><thead><tr><th>Name</th></tr></thead><tbody>${at.map(x=>`<tr><td><a class="emfn" href="#" onclick="event.preventDefault();toast('Preview File: allowed (prototype)','g')">${esc(x.name)}</a> <span class="emvs">${liSize(+x.size||0)}</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="emvn">No attachments</div>'}</div>`;
- return `<div class="drb" onclick="closeDrawer()"></div><div class="dr cfm eml emv"><div class="hd"><h2>View Email</h2>${XR}</div><div class="bd"><div class="g2">${fl('From',esc(e.from||''))}${fl('Insert Template',e.templateName?`<span class="emvtn" title="${esc(e.templateName)}">${esc(e.templateName)}</span>`:'','Select Template',{sel:1})}${fl(sch?'Scheduled For':'Sent On',inst?formatInZone(inst,devId(),'full'):'')}${chips('To',e.to)}${chips('Cc',e.cc)}${chips('Bcc',e.bcc)}${fl('Subject',esc(e.subject||''),'',{full:1})}<div class="fl full"><label>Body</label><div class="emvb">${emvBody(e.bodyHtml)}</div></div>${att}</div></div><div class="ft"><button class="btn2 g" onclick="closeDrawer()">Close</button></div></div>`}
+ const att=`<div class="fl full"><label>Attachments</label>${at.length?`<div class="tw emat"><table class="t"><thead><tr><th>File Name</th></tr></thead><tbody>${at.map(x=>`<tr><td><span class="emfn">${esc(x.name)}</span></td></tr>`).join('')}</tbody></table></div>`:''}</div>`;
+ return `<div class="drb" onclick="closeDrawer()"></div><div class="dr cfm eml emv"><div class="hd"><h2>View Email</h2>${XR}</div><div class="bd"><div class="g2">${fl('From',esc(e.fromEmail||''),'',{full:1})}${chips('To',e.to)}${chips('CC',e.cc)}${chips('BCC',e.bcc)}<div class="fl full"><label>Subject</label><div class="fi2">${emSan(e.subject||'')}</div></div><div class="fl full"><label>Email Body</label><div class="emvb">${emvBody(e.body)}</div></div>${att}${fl('Sent On',e.sentAt?formatInZone(e.sentAt,devId(),'full'):'','',{full:1})}</div></div><div class="ft"><button class="btn2 g" onclick="closeDrawer()">Close</button></div></div>`}
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!CA.open&&S.drawer&&S.drawer.type=='emailView'){e.preventDefault();closeDrawer()}});
 /* ============ detail screens ============ */
 Object.assign(I,{
@@ -5100,7 +5114,7 @@ function leadDHTML(){
  const r=find('leads',S.det.id),b=r.branch,t=S.det.tab||'Lead Details';
  const os=S.data.opps.filter(o=>o.party==r.name),cs=S.data.contacts.filter(c=>ldOwns(r,c)),pc=cOf(r);
  const feed=S.data.acts.filter(x=>!x.calendarSample&&x.party==r.name);
- const cvd=(r.convStatus||'Pending')=='Converted',right=`<button class="rbtn emlb" aria-label="Send Email" title="Send Email" onclick="emlOpen('${r.id}')">${I.mail} Send Email</button><button class="rbtn" onclick="leadToggle('${r.id}')">${r.status=='Active'?'Deactivate':'Activate'}</button><button class="cbtn" ${cvd?'disabled style="opacity:.5;cursor:not-allowed"':''} onclick="spConvOpen('${r.id}')">Convert To Party</button>`;
+ const cvd=(r.convStatus||'Pending')=='Converted',right=`<button class="rbtn emlb${emDis()}" aria-label="Send Email" title="${emTip()}" onclick="emlOpen('${r.id}')">${I.mail} Send Email</button><button class="rbtn" onclick="leadToggle('${r.id}')">${r.status=='Active'?'Deactivate':'Activate'}</button><button class="cbtn" ${cvd?'disabled style="opacity:.5;cursor:not-allowed"':''} onclick="spConvOpen('${r.id}')">Convert To Party</button>`;
  const tabs=[['Lead Details','Lead Details'],['Opportunities',`Opportunities (${os.length})`],['Contacts',`Contacts (${cs.length})`],['Files',`Files (${(r.files||[]).length})`]];
  let body;
  if(t=='Lead Details')body=`<div class="hcard"><div class="avt">${r.name.slice(0,2).toUpperCase()}</div><div class="hm"><div class="hn"><h2>${r.name}</h2>${uiStatus(r.status)}<span class="stc ${r.fav?'on':''}" onclick="favTog('${r.id}');render()">${r.fav?I.starF:I.star}</span></div><div class="hl">${I.bld}${r.loc}</div><div class="hl">${I.pin}${r.addr}</div></div><button class="ebtn" onclick="lfEdit('${r.id}')">Edit ${I.pen}</button></div>
@@ -5119,7 +5133,7 @@ function oppDHTML0(){
  const r=find('opps',S.det.id),b=r.branch,addr=r.party=='Jorasako Estate'?'Lakeview Road, Kolkata, West Bengal, India':r.ploc;
  const feed=S.data.acts.filter(x=>!x.calendarSample&&x.opp==r.n);
  const rows=[['Type',dash(r.type)],['Direction',dash(r.dir)],['Movement Type',dash(r.move)],['Origin Country',dash(r.orig)],['Destination Country',dash(r.dest)],['Trade Lane',dash(r.lane)],['Incoterm',dash(r.inco)],['Recurring Type',dash(r.recur)],['Estimated Volume',dash(r.vol)],['Estimated Shipment Date',fd(r.ship)||'--'],['Source',dash(r.source)],['Commodity Type',dash(r.comm)],['Commodity',dash(r.commodity)],['Expected Revenue',dash(r.rev)],['Expected Profit',dash(r.profit)],['Probability (%)',String(r.prob)],['Notes',dash(r.notes)]];
- return `${topbar('Opportunities','opps',`<button class="rbtn emlb" aria-label="Send Email" title="Send Email" onclick="emoOpen('${r.id}')">${I.mail} Send Email</button>`)}<div class="hcard"><div class="hm"><div class="hn"><h2>${r.n}</h2></div><div class="hl">${I.bld}${r.party}</div><div class="hl">${I.pin}${addr}</div></div><div class="hbtns"><button class="ebtn" onclick="opEdit('${r.id}')">Edit ${I.pen}</button><button class="abtn" data-pb onclick="oppMenu(event,'${b}')">Actions ⌄</button></div></div>
+ return `${topbar('Opportunities','opps')}<div class="hcard"><div class="hm"><div class="hn"><h2>${r.n}</h2></div><div class="hl">${I.bld}${r.party}</div><div class="hl">${I.pin}${addr}</div></div><div class="hbtns"><button class="ebtn" onclick="opEdit('${r.id}')">Edit ${I.pen}</button><button class="abtn" data-pb onclick="oppMenu(event,'${b}')">Actions ⌄</button></div></div>
  <div class="cols2"><div class="info"><h3>Information</h3>${ir('Estimated Start Date',fd(r.start)||'--')}${ir('Estimated Closure',fday(r.closure))}${ir('Owner',r.owner)}${ir('Priority',r.pri?`<span class="pr">${r.pri}</span>`:'--')}<hr class="hr"><h3>Service Type</h3>${r.svc?r.svc.split(';').map(x=>`<span class="tag">${x.trim()}</span>`).join(' '):'--'}<hr class="hr"><h3>Details</h3>${rows.map(x=>ir(x[0],x[1])).join('')}</div>
  <div class="rt"><div class="lt">Opportunity Stages</div>${stgPipe('pl2','opp',r)}${actPanel(feed,b,false)}</div></div>`}
 function oppMenu(e,b){showPop(e,`<div class="menu"><div onclick="oppAct('${b}','Create Inquiry')">Create Inquiry</div><div onclick="oppAct('${b}','Create Quotation')">Create Quotation</div></div>`)}
@@ -5293,7 +5307,7 @@ const STG_REM_SEED=[['Call','5 Minutes','Rafia Khan','Friday, September 25, 2026
 const STG_REMOPTS=['No Reminder','5 Minutes','10 Minutes','15 Minutes','30 Minutes','1 Hour','3 Hours','1 Day'];
 const stgDefCols=()=>({order:STG_COLS.map(c=>c[0]),hidden:{cd:true,mby:true}});
 const TPL_TAB='Email Template';
-const TPL_COLS=[['name','Template Name'],['cd','Created Date'],['cby','Created By'],['mby','Modified By'],['lm','Last Modified']];
+const TPL_COLS=[['name','Email Template Name'],['subject','Subject'],['cby','Created By'],['cd','Created On'],['mby','Modified By'],['lm','Modified On']];
 const stgColDefs=t=>t==TPL_TAB?TPL_COLS:STG_COLS;
 const tplDefCols=()=>({order:TPL_COLS.map(c=>c[0]),hidden:{}});
 function stgSeed(){
@@ -5538,20 +5552,23 @@ function stgPcHTML(){
   </section>`}
 
 const grip='<svg class="ico" viewBox="0 0 24 24" fill="#7b8294"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
-/* ---- Email Template tab: same toolbar, filter icons, table and empty state as the stage tabs ---- */
+/* ---- Email Template tab (FMS-20583): branch-wise listing, same table look as the other Settings tabs, no drag / reorder ---- */
 const stgBody=t=>t==TPL_TAB?tplCard():t=='Activity Reminder'?stgRemCard():stgCard(t);
-const tplVal=(r,k)=>(k=='name'?r.name:k=='cd'?ldt(r.createdInstant):k=='cby'?r.createdBy:k=='mby'?r.modifiedBy:r.modifiedInstant?ldt(r.modifiedInstant):'')||'--';
+const tplBr=()=>tplList().filter(t=>t.branch==S.lb);
+const emPlain=h=>{const d=document.createElement('div');d.innerHTML=emSan(h||'');return d.textContent.replace(/\s+/g,' ').trim()};
+const tplVal=(r,k)=>(k=='name'?r.name:k=='subject'?emPlain(r.subject):k=='cd'?ldt(r.createdOn):k=='cby'?r.createdBy:k=='mby'?r.modifiedBy:r.modifiedOn&&r.modifiedOn!='--'?ldt(r.modifiedOn):'')||'--';
 function tplRows(){const q=(STG.q[TPL_TAB]||'').trim().toLowerCase(),f=STG.f[TPL_TAB]||{};
- return tplList().filter(r=>{if(q&&![r.name].some(v=>String(v||'').toLowerCase().includes(q)))return false;
+ return tplBr().filter(r=>{if(q&&!String(r.name||'').toLowerCase().includes(q))return false;
   for(const k in f)if(f[k].text&&!String(tplVal(r,k)).toLowerCase().includes(f[k].text.toLowerCase()))return false;return true})
-  .sort((a,b)=>(Date.parse(b.createdInstant)||0)-(Date.parse(a.createdInstant)||0))}
+  .sort((a,b)=>(Date.parse(b.createdOn)||0)-(Date.parse(a.createdOn)||0))}
 function tplCard(){
  const rows=tplRows(),f=STG.f[TPL_TAB]||{},ph='Search Email Templates',cfg=STGS.cols[TPL_TAB],vis=cfg.order.filter(k=>!cfg.hidden[k]),lab=Object.fromEntries(TPL_COLS);
  const th=k=>{const l=lab[k];return `<th><span class="th">${l}<span class="fi stg-fi${f[k]&&f[k].text?' act':''}" role="button" tabindex="0" aria-label="Filter ${l}" onclick="stgFiltOpen(event,'${k}')" onkeydown="if(event.key=='Enter')stgFiltOpen(event,'${k}')">${I.filter}</span></span></th>`};
- const body=rows.map(r=>`<tr data-tpl="${esc(r.id)}"><td class="stg-l1"><span class="rb" data-pb role="button" tabindex="0" aria-label="Actions" onclick="tplMenu(event,'${escJS(r.id)}')" onkeydown="if(event.key=='Enter'){event.preventDefault();this.click()}">${I.dots}</span></td>${vis.map(k=>`<td>${k=='name'?`<b>${esc(r.name)}</b>`:esc(tplVal(r,k))}</td>`).join('')}</tr>`).join('');
- return `<div class="frow"><div class="search"><span>${I.search}</span><input id="stgq" placeholder="${ph}" aria-label="${ph}" value="${esc(STG.q[TPL_TAB]||'')}" oninput="STG.q[TPL_TAB]=this.value;stgRefresh()"></div>${stgAny(TPL_TAB)?'<a href="#" class="stg-clr" onclick="stgClearAll();return false">Clear all filters</a>':''}<span class="sp"></span><button class="cbtn" onclick="tplOpen()">${I.plus} Create Email Template</button></div>
- <div class="tw" id="stgtw"><table class="t table table-nowrap custom-table stg-t stg-tpl"><thead><tr><th class="stg-l1"><button type="button" class="stg-ci" title="Column Settings" aria-label="Column Settings" onclick="stgColsOpen()">${I.cols}</button></th>${vis.map(th).join('')}</tr></thead>
- <tbody>${body||`<tr><td colspan="${vis.length+1}"><div class="empty">No Records Found</div></td></tr>`}</tbody></table></div>`}
+ const cell=(r,k)=>k=='name'?`<b>${esc(r.name)}</b>`:k=='subject'?`<span class="tplsub" title="${esc(tplVal(r,k))}">${esc(tplVal(r,k))}</span>`:esc(tplVal(r,k));
+ const body=rows.map(r=>`<tr class="tplr" data-tpl="${esc(r.id)}" onclick="tplViewOpen('${escJS(r.id)}')"><td class="stg-l1"></td>${vis.map(k=>`<td>${cell(r,k)}</td>`).join('')}<td class="stg-r"><span class="rb" data-pb role="button" tabindex="0" aria-label="Actions" onclick="event.stopPropagation();tplMenu(event,'${escJS(r.id)}')" onkeydown="event.stopPropagation();if(event.key=='Enter'){event.preventDefault();this.click()}">${I.dots}</span></td></tr>`).join('');
+ return `<div class="frow"><div class="search"><span>${I.search}</span><input id="stgq" placeholder="${ph}" aria-label="${ph}" value="${esc(STG.q[TPL_TAB]||'')}" oninput="STG.q[TPL_TAB]=this.value;stgRefresh()"></div>${stgAny(TPL_TAB)?'<a href="#" class="stg-clr" onclick="stgClearAll();return false">Clear all filters</a>':''}<span class="sp"></span><button class="cbtn" onclick="tplOpen()">${I.plus} Add Email Template</button></div>
+ <div class="tw" id="stgtw"><table class="t stg-t stg-tpl"><thead><tr><th class="stg-l1"><button type="button" class="stg-ci" title="Column Settings" aria-label="Column Settings" onclick="stgColsOpen()">${I.cols}</button></th>${vis.map(th).join('')}<th class="stg-r">Action</th></tr></thead>
+ <tbody>${body||`<tr><td colspan="${vis.length+2}"><div class="empty">No email templates found.</div></td></tr>`}</tbody></table></div>`}
 function tplMenu(e,id){
  if(!tplList().some(x=>x.id==id))return;
  const it=(lab,p,act,st)=>`<div onclick="${act}"${st?` style="${st}"`:''}>${svg(p)}<span>${lab}</span></div>`;
@@ -5561,7 +5578,8 @@ function tplDel(id){
  stgAsk('Delete this email template?',()=>{S.data.emailTemplates=tplList().filter(x=>x.id!=id);spSaveSoon();if(S.screen=='settings'&&S.setTab==TPL_TAB)stgRefresh();toast('Email template deleted successfully.','g')})}
 function settingsHTML(){
  stgClosePop();
- const t=S.setTab,tabs=['Lead Stage','Opportunity Stage','Activity Status','Activity Reminder',TPL_TAB];
+ if(S.setTab==TPL_TAB&&!emlOK())S.setTab='Lead Stage';
+ const t=S.setTab,tabs=['Lead Stage','Opportunity Stage','Activity Status','Activity Reminder'].concat(emlOK()?[TPL_TAB]:[]);
  const body=`<div class="card stg-w" id="stgw">${stgBody(t)}</div>`;
  return `<div class="ph"><h1>Settings</h1></div><div class="stabs">${tabs.map(x=>`<button class="${t==x?'on':''}" onclick="stgTab('${x}')">${x}</button>`).join('')}</div>${body}`}
 /* ============ Landing page: live home (new UI). The CRM widgets of the old prototype were removed. ============ */
@@ -6103,11 +6121,12 @@ function ziHide(){ZT.el=null;if(ZT.tip)ZT.tip.style.display='none'}
 /* ============ Lead Details: Send Email (rich text, attachments; simulated, no real mail) ============ */
 SPSET.emlPerm=Object.assign({send:true},SPSET.emlPerm&&typeof SPSET.emlPerm=='object'?SPSET.emlPerm:{});
 if(typeof SPSET.emlFail!='boolean')SPSET.emlFail=false;
+if(!['user','branch','none'].includes(SPSET.smtp))SPSET.smtp='user';
 const emlOK=()=>SPSET.emlPerm.send!==false;
-const EML_KEYS=['to','cc','bcc'],EML_LAB={to:'To',cc:'Cc',bcc:'Bcc'},EML_FKEYS=['to','cc','bcc','subj','body'];
+const EML_KEYS=['to','cc','bcc'],EML_LAB={to:'To',cc:'CC',bcc:'BCC'},EML_PH={to:'Add recipients...',cc:'Add CC...',bcc:'Add BCC...'},EML_FKEYS=['to','cc','bcc','subj','body'];
 const tplList=()=>S.data.emailTemplates||[];
-const tplAZ=()=>[...tplList()].sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
-CBF.e_tpl={ph:'Select Template',get:c=>c.tplName,items:(c,q)=>tplAZ().filter(t=>!q||t.name.toLowerCase().includes(q)).map(t=>({t:'o',name:t.name,id:t.id})),set:(c,v,x)=>emTpl(x.id)};
+const tplAZ=()=>[...tplBr()].sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
+CBF.e_tpl={ph:'Select Template',clr:1,get:c=>c.tplName,items:(c,q)=>tplAZ().filter(t=>!q||t.name.toLowerCase().includes(q)).map(t=>({t:'o',name:t.name,id:t.id})),set:(c,v,x)=>{if(x&&x.id)emTpl(x.id);else{c.tpl='';c.tplName=''}}};
 /* the chips, editor and attachments serve two drawers: Send Email (S.eform) and Email Template (S.tform) */
 function emC(){return S.drawer&&S.drawer.type=='tplForm'?S.tform:S.eform}
 function emOn(){return !!(S.drawer&&(S.drawer.type=='emailForm'||S.drawer.type=='tplForm')&&emC())}
@@ -6115,67 +6134,50 @@ I.trash=svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>');
 function emlPrimary(r){const pc=cOf(r),ok=v=>v&&v!='--'?v:'';return {name:ok(r.pc||(pc?pc.n:'')),email:ok(r.pcEmail||(pc?pc.email:''))}}
 const eSnap=c=>JSON.stringify([c.to,c.cc,c.bcc,c.subj,c.bodyHtml,c.atts.map(a=>a.name)]);
 const eDirty=()=>!!(S.eform&&S.eform.snap!==undefined&&eSnap(S.eform)!==S.eform.snap);
-function emoOpen(id){ // Send Email from Opportunity Details: To pre-fills with the party's primary contact
- const r=find('opps',id);if(!r)return;
- if(r.branch!==S.lb){toast(MSG_BLOCK,'r');return}
+const emDis=()=>emlOK()?'':' emdis';
+const emTip=()=>esc(emlOK()?'Send Email':MSG_PERM);
+function emPermSet(on){SPSET.emlPerm.send=!!on;spSaveSet();if(!on){if(S.setTab==TPL_TAB)S.setTab='Lead Stage';if(S.drawer&&(S.drawer.type=='tplForm'||S.drawer.type=='tplView')){S.drawer=null;S.tform=null}}render()}
+const emNew=o=>Object.assign({leadId:'',src:'',origin:'',contactId:'',party:'',to:[],cc:[],bcc:[],tpl:'',tplName:'',subj:'',bodyHtml:'',atts:[],attErr:'',errs:{},saving:false,pk:null,cbId:null,cbQ:'',cbIdx:0,cbItems:[]},o);
+function emStart(c){S.cform=null;S.aform=null;S.eform=c;S.drawer={type:'emailForm'};S.pop=null;render();c.snap=eSnap(c)}
+function emcOpen(id,origin){ // Send Email from a Contact (View Contact header, Contacts list row menu, Lead Details > Contacts tab row menu); no branch block
  if(!emlOK()){toast(MSG_PERM,'r');return}
- getMode();
- const em=emlPrimary({name:r.party}).email;
- S.cform=null;S.aform=null;
- const c=S.eform={leadId:'',src:'opp',oppId:id,oppName:r.n,origin:'',contactId:'',party:r.party,from:liUserEmail(ME),to:em?[em]:[],cc:[],bcc:[],noPc:!em,showCc:false,showBcc:false,tpl:'',tplName:'',subj:'',bodyHtml:'',atts:[],attErr:'',errs:{},saving:false,pk:null,cbId:null,cbQ:'',cbIdx:0,cbItems:[]};
- S.drawer={type:'emailForm'};S.pop=null;render();
- c.snap=eSnap(c);
-}
-function emcOpen(id,origin){ // Send Email from a Contact (View Contact header or row menu)
  const r=find('contacts',id);if(!r)return;
- if(r.branch!==S.lb){toast(MSG_BLOCK,'r');return}
- if(!emlOK()){toast(MSG_PERM,'r');return}
  getMode();
  const em=r.email&&r.email!='--'?String(r.email).trim():'';
- S.cform=null;S.aform=null;
- const c=S.eform={leadId:'',src:'contact',origin,contactId:id,party:r.party,from:liUserEmail(ME),to:em?[em]:[],cc:[],bcc:[],noPc:!em,showCc:false,showBcc:false,tpl:'',tplName:'',subj:'',bodyHtml:'',atts:[],attErr:'',errs:{},saving:false,pk:null,cbId:null,cbQ:'',cbIdx:0,cbItems:[]};
- S.drawer={type:'emailForm'};S.pop=null;render();
- c.snap=eSnap(c);
+ emStart(emNew({src:'contact',origin,contactId:id,party:r.party,to:em?[em]:[]}));
 }
-function emlOpen(id){
- const r=find('leads',id);if(!r)return;
- if(r.branch!==S.lb){toast(MSG_BLOCK,'r');return}
+function emlOpen(id){ // Send Email from Lead Details: To = email of the Lead's Primary Contact (empty when none)
  if(!emlOK()){toast(MSG_PERM,'r');return}
+ const r=find('leads',id);if(!r)return;
  getMode();
  const p=emlPrimary(r);
- S.cform=null;S.aform=null;
- const c=S.eform={leadId:id,src:'lead',origin:'',contactId:'',party:'',from:liUserEmail(ME),to:p.email?[p.email]:[],cc:[],bcc:[],noPc:!p.email,showCc:false,showBcc:false,tpl:'',tplName:'',subj:'',bodyHtml:'',atts:[],attErr:'',errs:{},saving:false,cbId:null,cbQ:'',cbIdx:0,cbItems:[]};
- S.drawer={type:'emailForm'};S.pop=null;render();
- c.snap=eSnap(c);
+ emStart(emNew({leadId:id,src:'lead',to:p.email?[p.email]:[]}));
 }
 /* ---- recipient chips ---- */
 function emParse(t){return String(t).split(/[,;\s]+/).map(x=>x.trim()).filter(Boolean)}
-const emChips=k=>emC()[k].map((a,i)=>`<span class="mch${LF_EMAIL.test(a)?'':' bad'}"><i onmousedown="event.preventDefault();emRm('${k}',${i})" aria-label="Remove ${esc(a)}">✕</i><em class="mct">${esc(a)}</em></span>`).join('');
+const emChips=k=>{const a=emC()[k];return a.map((x,i)=>`<span class="mch${LF_EMAIL.test(x)?'':' bad'}"><i onmousedown="event.preventDefault();emRm('${k}',${i})" aria-label="Remove ${esc(x)}">✕</i><em class="mct">${esc(x)}</em></span>`).join('')+(a.length?`<button type="button" class="emclr" aria-label="Clear ${EML_LAB[k]}" onmousedown="event.preventDefault();emClear('${k}')">✕</button>`:'')};
 function emPaint(k){
  const c=emC();if(!c)return;
- const ch=$('em_c_'+k),er=$('em_e_'+k),bx=$('em_b_'+k),h=$('em_h');
+ const ch=$('em_c_'+k),er=$('em_e_'+k),bx=$('em_b_'+k);
  if(ch)ch.innerHTML=emChips(k);
- if(er)er.innerHTML=c.errs[k]?`<div class="err" role="alert">${esc(c.errs[k])}</div>`:'';
+ if(er)er.innerHTML=c.errs[k]?`<div class="err${k=='to'&&c.errs[k]=='No recipients added.'?' emnr':''}" role="alert">${esc(c.errs[k])}</div>`:'';
  if(bx)bx.classList.toggle('bad',!!c.errs[k]);
- if(h)h.style.display=c.noPc&&!c.to.length?'':'none';
 }
+const emBadErr=(c,k)=>{if(c[k].some(a=>!LF_EMAIL.test(a)))c.errs[k]='Enter a valid email address.';else delete c.errs[k]};
 function emAdd(k,t){
  const c=emC();if(!c)return;
  const toks=emParse(t);if(!toks.length)return;
- delete c.errs[k];let mx=false;
- toks.forEach(a=>{
-  if(c[k].some(x=>x.toLowerCase()==a.toLowerCase()))return;
-  if(c[k].length>=10){mx=true;return}
-  c[k].push(a);c.noPc=false;
- });
- if(mx)c.errs[k]='A maximum of 10 email addresses is allowed.';
- emPaint(k);
+ toks.forEach(a=>{if(!c[k].some(x=>x.toLowerCase()==a.toLowerCase()))c[k].push(a)});
+ emBadErr(c,k);emPaint(k);
 }
-function emRm(k,i){const c=emC();if(!c)return;c[k].splice(i,1);delete c.errs[k];emPaint(k)}
+function emRm(k,i){const c=emC();if(!c)return;c[k].splice(i,1);emBadErr(c,k);emPaint(k)}
+function emClear(k){const c=emC();if(!c)return;c[k]=[];delete c.errs[k];emPaint(k)}
 function emKey(e,k){if(e.key=='Enter'||e.key==','||e.key==';'){e.preventDefault();e.stopPropagation();emAdd(k,e.target.value);e.target.value=''}}
 function emChipIn(e,k){const v=e.target.value;if(/[,;]/.test(v)){emAdd(k,v);e.target.value=''}else if(emC().errs[k]){delete emC().errs[k];emPaint(k)}}
 function emPaste(e,k){const t=(e.clipboardData||window.clipboardData).getData('text');e.preventDefault();emAdd(k,t)}
 function emShow(k){const c=emC();c['show'+(k=='cc'?'Cc':'Bcc')]=true;cfRender();const el=$('em_in_'+k);if(el)el.focus()}
+function emSubjIn(el){const c=emC();if(!c)return;c.subj=el.textContent.trim()?el.innerHTML:'';if(c.errs.subj){delete c.errs.subj;const er=$('em_e_subj');if(er)er.innerHTML='';el.classList.remove('bad')}}
+function emSubjPaste(e){e.preventDefault();const t=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/\s+/g,' ');document.execCommand('insertText',false,t)}
 function emSet(k,el){const c=emC();c[k]=el.value;if(c.errs[k]){delete c.errs[k];const er=$('em_e_'+k);if(er)er.innerHTML='';el.classList.remove('bad')}}
 /* ---- sanitiser (allow-list); also runs on the saved body ---- */
 const EM_BLK=new Set(['P','DIV','H1','H2','H3','LI','BLOCKQUOTE','TD','TH']);
@@ -6205,27 +6207,15 @@ function emSanNode(src,dst){
 }
 function emSan(html){const d=new DOMParser().parseFromString('<body>'+(html||'')+'</body>','text/html'),o=document.createElement('div');emSanNode(d.body,o);return o.innerHTML}
 function emBodyInfo(html){const s=emSan(html),d=document.createElement('div');d.innerHTML=s;const t=d.textContent.replace(/ /g,' ');return {empty:!t.trim()&&!d.querySelector('table'),len:t.length,html:s}}
-/* ---- template ---- */
-function emMerge(c,t,isHtml){
- let nm,cn;if(c.src!='lead'){const k=find('contacts',c.contactId)||{};nm=c.party;cn=c.src=='opp'?emlPrimary({name:c.party}).name:k.n||''}else{const r=find('leads',c.leadId);nm=r.name;cn=emlPrimary(r).name}
- const f=isHtml?esc:(x=>x),m={'{{Company}}':f(nm),'{{Contact Name}}':f(cn||'Sir/Madam'),'{{Owner}}':f(ME)};
- return Object.keys(m).reduce((a,k)=>a.split(k).join(m[k]),t);
-}
-const emContentDirty=c=>{if(!c||c.snap===undefined)return false;try{return JSON.stringify(JSON.parse(c.snap).slice(3))!==JSON.stringify(JSON.parse(eSnap(c)).slice(3))}catch(e){return false}}; // only Subject, Body, Attachments
+/* ---- template: Insert Template replaces Subject and Email Body only; To, CC, BCC and Attachments are never touched ---- */
 function emTpl(id){
- const c=S.eform,f=tplList().find(x=>x.id==id);if(!c||!f)return;
- const t=JSON.parse(JSON.stringify(f)); // snapshot: later edits of the template never reach this open form
- const apply=()=>{if(S.eform!==c)return;
-  c.subj=emMerge(c,t.subject||'',false);c.bodyHtml=emSan(emMerge(c,t.bodyHtml||'',true));
-  c.atts=(t.attachments||[]).map(a=>({name:a.name,size:a.size,type:a.type}));c.attErr='';
-  c.tpl=t.id;c.tplName=t.name;EML_FKEYS.forEach(k=>delete c.errs[k]);cfRender()};
- edSync();
- if(emContentDirty(c)){spConfirm('Confirm Action','Replace the current email content with this template?','No','Yes',apply,'question');return}
- setTimeout(apply,0);
+ const c=S.eform,f=tplBr().find(x=>x.id==id);if(!c||!f)return;
+ c.subj=emSan(f.subject||'');c.bodyHtml=emSan(f.bodyHtml||'');c.tpl=f.id;c.tplName=f.name;delete c.errs.subj;delete c.errs.body;
+ setTimeout(()=>{if(S.eform===c)cfRender()},0);
 }
 /* ---- attachments (metadata only) ---- */
 const EM_BAD=/\.(exe|bat|cmd|com|msi|scr|sh|js)$/i,EM_MB=1048576;
-const emAttHTML=()=>{const c=emC();return `<div class="emah"><label>Attachments</label><button type="button" class="emb emplus" aria-label="Add attachment" title="Add attachment" onclick="$('em_file').click()">${I.plusc}</button></div>${c.attErr?`<div class="err" role="alert">${esc(c.attErr)}</div>`:''}${c.atts.length?`<div class="tw emat"><table class="t table table-nowrap custom-table"><thead><tr><th colspan="2">Name</th></tr></thead><tbody>${c.atts.map((a,i)=>`<tr><td><a class="emfn" href="#" onclick="event.preventDefault();toast('Preview File: allowed (prototype)','g')">${esc(a.name)}</a></td><td class="emtd"><button type="button" class="emb emtr" aria-label="Remove attachment" title="Remove attachment" onclick="emAttRm(${i})">${I.trash}</button></td></tr>`).join('')}</tbody></table></div>`:''}`};
+const emAttHTML=()=>{const c=emC();return `<div class="emah"><label>Attachments</label></div><button type="button" class="emaddb" onclick="$('em_file').click()">+ Add Attachment</button>${c.attErr?`<div class="err" role="alert">${esc(c.attErr)}</div>`:''}${c.atts.length?`<div class="tw emat"><table class="t"><thead><tr><th>File Name</th><th class="emtd">Action</th></tr></thead><tbody>${c.atts.map((a,i)=>`<tr><td><span class="emfn">${esc(a.name)}</span></td><td class="emtd"><button type="button" class="emb emtr" aria-label="Delete attachment" title="Delete attachment" onclick="emAttRm(${i})">${I.trash}</button></td></tr>`).join('')}</tbody></table></div>`:''}`};
 function emAttPaint(){const e=$('em_att');if(e)e.innerHTML=emAttHTML()}
 function emFiles(inp){
  const c=emC();if(!c)return;c.attErr='';
@@ -6460,42 +6450,39 @@ function edToolbar(){
   B('em_undo','Undo (Ctrl+Z)',emi('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),'edUndo()')+B('em_redo','Redo (Ctrl+Y)',emi('<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>'),'edRedo()')+`</div>`;
 }
 const EM_TB=[['ra','Insert row above','Row ↑'],['rb','Insert row below','Row ↓'],['ca','Insert column left','Col ←'],['cb','Insert column right','Col →'],['dr','Delete row','Del row'],['dc','Delete column','Del col'],['dt','Delete table','Del table']];
-/* ---- validate + create ---- */
+/* ---- validate + send ---- */
 function emCheck(){
  const c=S.eform;if(!c||c.saving)return false;
  EML_KEYS.forEach(k=>{const i=$('em_in_'+k);if(i&&i.value.trim()){emAdd(k,i.value);i.value=''}});
  edSync();
- EML_KEYS.forEach(k=>{if(c[k].length&&!c[k].every(a=>LF_EMAIL.test(a)))c.errs[k]='Enter a valid email address.';else delete c.errs[k]});
- if(!c.to.length)c.errs.to='To is required.';
- const sj=c.subj.trim();
- if(!sj)c.errs.subj='Subject is required.';else if(sj.length>200)c.errs.subj='Subject cannot exceed 200 characters.';else delete c.errs.subj;
- const bi=emBodyInfo(c.bodyHtml);
- if(bi.empty)c.errs.body='Body is required.';else if(bi.len>5000)c.errs.body='Body cannot exceed 5000 characters.';else delete c.errs.body;
+ EML_KEYS.forEach(k=>emBadErr(c,k));
+ if(!c.to.length)c.errs.to='No recipients added.';
+ if(!emPlain(c.subj))c.errs.subj='Subject is required.';else delete c.errs.subj;
+ if(emBodyInfo(c.bodyHtml).empty)c.errs.body='Email Body is required.';else delete c.errs.body;
  if(EML_FKEYS.some(k=>c.errs[k])){cfRender();const x=document.querySelector('.dr .bd .err');if(x)x.scrollIntoView({block:'center'});return false}
  return true;
 }
 function emGo(){if(emCheck())emDo()}
 function emBusy(b){const e=$('em_send');if(e)e.disabled=b}
+const EM_UEMAIL={'Sara Khan':'sara@fos.com','Omar Farouk':'omar@fos.com','Ravi Menon':'ravi@fos.com','Hassan Rahman':'hassan@fos.com'};
+const emUserEmails=n=>[liUserEmail(n),EM_UEMAIL[n]||''].filter(Boolean).map(x=>x.toLowerCase());
+function emSender(){const m=SPSET.smtp;if(m=='branch')return {email:'branch.smtp@freightoscope.com',name:brName(S.lb)};if(m=='none')return {email:'noreply@freightoscope.com',name:'FreightoScope Support'};return {email:liUserEmail(ME),name:ME}}
 function emDo(){
  const c=S.eform;if(!c||c.saving)return;
  c.saving=true;emBusy(true);
  setTimeout(()=>{ // simulated send, no API call
   if(S.eform!==c)return;
   if(SPSET.emlFail){c.saving=false;emBusy(false);toast('Email could not be sent. Please try again.','r');return}
-  const ct=c.src!='lead',r=ct?{name:c.party}:find('leads',c.leadId),sub=c.subj.trim(),tz=devId(),now=nowMs(),mode='Sent';
-  const inst=wallClockToInstant(formatInZone(now,tz,'local'),tz);
+  const lead=c.src=='lead',pty=lead?(find('leads',c.leadId)||{}).name||'':c.party,now=nowMs(),inst=new Date(now).toISOString();
+  const subject=emSan(c.subj),plain=emPlain(subject),body=emSan(c.bodyHtml),sn=emSender();
   const all=[...c.to,...c.cc,...c.bcc].map(x=>x.trim().toLowerCase());
-  const contacts=[];all.forEach(a=>S.data.contacts.forEach(x=>{if(x.party==r.name&&String(x.email||'').trim().toLowerCase()==a&&!contacts.includes(x.n))contacts.push(x.n)}));
-  const team=[];all.forEach(a=>ownerList().forEach(n=>{if(n!=ME&&liUserEmail(n)==a&&!team.includes(n))team.push(n)}));
-  stgSync();const rv=stgRemDef('Email'),off=REM_MIN[rv];let ro=null,ri=''; // same source as the Add Activity form; a past reminder is not created
-  if(off){const t=Date.parse(inst)-off*6e4;if(t>now){ro=off;ri=new Date(t).toISOString()}}
-  const st=stgDefault('actstatus')||'In Progress';
+  const contacts=[];all.forEach(a=>S.data.contacts.forEach(x=>{if(x.party==pty&&String(x.email||'').trim().toLowerCase()==a&&!contacts.includes(x.n))contacts.push(x.n)}));
+  const team=[];all.forEach(a=>ownerList().forEach(n=>{if(n!=ME&&spUB(n)==S.lb&&emUserEmails(n).includes(a)&&!team.includes(n))team.push(n)}));
+  stgSync();const st=stgDefault('actstatus')||'In Progress';
   if(!Array.isArray(S.data.emails))S.data.emails=[];
   const eid='EM'+(S.data.emails.length+1)+'x'+Math.floor(Math.random()*1e4),aid='T'+(S.data.acts.length+1)+'x'+Math.floor(Math.random()*1e4);
-  const em={id:eid,actId:aid,leadId:c.leadId||'',ctxSrc:c.src,oppId:c.oppId||'',contactId:ct?c.contactId:'',from:c.from,to:[...c.to],cc:[...c.cc],bcc:[...c.bcc],subject:sub,bodyHtml:emSan(c.bodyHtml),attachments:c.atts.map(a=>({name:a.name,size:a.size,type:a.type})),mode,createdBy:ME,createdInstant:new Date(now).toISOString(),templateId:c.tpl||'',templateName:c.tplName||''};
-  em.sentInstant=inst;
-  S.data.emails.unshift(em);
-  S.data.acts.unshift({id:aid,branch:S.lb,creator:ME,title:sub,type:'Email',startInstant:inst,reminderOffsetMin:ro,reminderInstant:ri,party:r.name,opp:c.src=='opp'?c.oppName:'',contacts,owner:ME,team,status:st,pri:'Medium',notes:'',dir:'Outgoing',purpose:'',outcome:'',subj:sub,link:'',mtype:'',durH:'',durM:'',auto:true,emailId:eid});
+  S.data.emails.unshift({id:eid,actId:aid,user:ME,screenName:lead||c.origin=='leadtab'?'Lead Details':'View Contact',action:'Send Email',status:'Sent',fromEmail:sn.email,senderDisplay:sn.name+' <'+sn.email+'>',to:[...c.to],cc:[...c.cc],bcc:[...c.bcc],subject,body,attachments:c.atts.map(a=>({name:a.name})),sentAt:inst,branch:S.lb,leadId:c.leadId||'',contactId:c.contactId||'',templateId:c.tpl||'',templateName:c.tplName||''});
+  S.data.acts.unshift({id:aid,branch:S.lb,creator:ME,title:plain,type:'Email',startInstant:inst,reminderOffsetMin:null,reminderInstant:'',party:pty,opp:'',contacts,owner:ME,team,status:st,pri:'Low',notes:'',dir:'Outgoing',purpose:'',outcome:'',subj:plain,link:'',mtype:'',durH:'',durM:'',emailId:eid});
   remUpsert(S.data.acts[0]);
   S.drawer=null;S.eform=null;render();
   toast('Email sent successfully.','g');
@@ -6506,46 +6493,44 @@ window.addEventListener('keydown',e=>{
  if(EM.pop){e.preventDefault();e.stopImmediatePropagation();edPopClose();const ed=emEd();if(ed&&EM.pop===null)ed.focus();return}
 },true);
 /* ---- field builders shared by Send Email and the Email Template drawer ---- */
-const emErr=(c,k)=>`<div id="em_e_${k}">${c.errs[k]?`<div class="err" role="alert">${esc(c.errs[k])}</div>`:''}</div>`;
-const emChipF=(c,k,req,hint)=>{const e=c.errs;return `<div class="fl full"><div class="emlh"><label>${EML_LAB[k]}${req?'<span class="rq">*</span>':''}</label>${k=='to'?`<span class="emlx">${c.showCc?'':`<button type="button" class="emlk" onclick="emShow('cc')">Cc</button>`}${c.showBcc?'':`<button type="button" class="emlk" onclick="emShow('bcc')">Bcc</button>`}</span>`:''}</div><div class="inp mfd${e[k]?' bad':''}" id="em_b_${k}" onclick="$('em_in_${k}').focus()"><span id="em_c_${k}">${emChips(k)}</span><input id="em_in_${k}" autocomplete="off" aria-label="${EML_LAB[k]}" onkeydown="emKey(event,'${k}')" oninput="emChipIn(event,'${k}')" onpaste="emPaste(event,'${k}')" onblur="emAdd('${k}',this.value);this.value=''"></div>${k=='to'&&hint?`<div class="emh" id="em_h" style="${c.noPc&&!c.to.length?'':'display:none'}">${hint}</div>`:''}${emErr(c,k)}</div>`};
-const emSubjF=c=>`<div class="fl full"><label>Subject<span class="rq">*</span></label><input class="inp${c.errs.subj?' bad':''}" id="em_subj" value="${esc(c.subj)}" oninput="emSet('subj',this)">${emErr(c,'subj')}</div>`;
-const emBodyF=(c,req)=>`<div class="fl full"><label>Body${req?'<span class="rq">*</span>':''}</label><div class="emw${c.errs.body?' bad':''}" id="em_w">${edToolbar()}<div class="emed" id="em_ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Body" data-ph="Enter your message" oninput="edInput()" onkeydown="edKey(event)" onpaste="edPaste(event)" onclick="edClick(event)" onkeyup="edState()" onfocus="document.execCommand('defaultParagraphSeparator',false,'p')">${emSan(c.bodyHtml)}</div><div class="emtbar" id="em_tbar" style="display:none">${EM_TB.map(x=>`<button type="button" class="emb emtx" title="${x[1]}" aria-label="${x[1]}" onmousedown="event.preventDefault()" onclick="edTbl('${x[0]}')">${x[2]}</button>`).join('')}</div></div>${emErr(c,'body')}</div>`;
+const emErr=(c,k)=>`<div id="em_e_${k}">${c.errs[k]?`<div class="err${k=='to'&&c.errs[k]=='No recipients added.'?' emnr':''}" role="alert">${esc(c.errs[k])}</div>`:''}</div>`;
+const emChipF=(c,k,req)=>{const e=c.errs;return `<div class="fl full"><div class="emlh"><label>${EML_LAB[k]}${req?'<span class="rq">*</span>':''}</label></div><div class="inp mfd${e[k]?' bad':''}" id="em_b_${k}" onclick="$('em_in_${k}').focus()"><span id="em_c_${k}">${emChips(k)}</span><input id="em_in_${k}" autocomplete="off" placeholder="${EML_PH[k]}" aria-label="${EML_LAB[k]}" onkeydown="emKey(event,'${k}')" oninput="emChipIn(event,'${k}')" onpaste="emPaste(event,'${k}')" onblur="emAdd('${k}',this.value);this.value=''"></div>${emErr(c,k)}</div>`};
+const emSubjF=c=>`<div class="fl full"><label>Subject<span class="rq">*</span></label><div class="inp emsj${c.errs.subj?' bad':''}" id="em_subj" contenteditable="true" role="textbox" aria-label="Subject" data-ph="Enter Subject" oninput="emSubjIn(this)" onkeydown="if(event.key=='Enter')event.preventDefault()" onpaste="emSubjPaste(event)">${emSan(c.subj)}</div>${emErr(c,'subj')}</div>`;
+const emBodyF=(c,req)=>`<div class="fl full"><label>Email Body${req?'<span class="rq">*</span>':''}</label><div class="emw${c.errs.body?' bad':''}" id="em_w">${edToolbar()}<div class="emed" id="em_ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Email Body" data-ph="Enter your message" oninput="edInput()" onkeydown="edKey(event)" onpaste="edPaste(event)" onclick="edClick(event)" onkeyup="edState()" onfocus="document.execCommand('defaultParagraphSeparator',false,'p')">${emSan(c.bodyHtml)}</div><div class="emtbar" id="em_tbar" style="display:none">${EM_TB.map(x=>`<button type="button" class="emb emtx" title="${x[1]}" aria-label="${x[1]}" onmousedown="event.preventDefault()" onclick="edTbl('${x[0]}')">${x[2]}</button>`).join('')}</div></div>${emErr(c,'body')}</div>`;
 const emFilesF=()=>`<div class="fl full" id="em_att">${emAttHTML()}</div><input type="file" id="em_file" multiple hidden onchange="emFiles(this)">`;
 function emailFormHTML(){
  const c=S.eform;
- const hint=c.src=='contact'?'This Contact has no email. Enter a recipient.':c.src=='opp'?'This Opportunity has no Primary Contact email. Enter a recipient.':'This Lead has no Primary Contact email. Enter a recipient.';
- const chipF=(k,req)=>emChipF(c,k,req,k=='to'?hint:'');
  return `<div class="drb" onclick="closeDrawer()"></div><div class="dr cfm eml"><div class="hd"><h2>Send Email</h2>${XR}</div><div class="bd"><div class="g2">
-  <div class="fl"><label>From</label><input class="inp ro" disabled value="${esc(c.from)}"></div>
-  <div class="fl"><label>Insert Template</label>${cbField('e_tpl')}</div>
-  ${chipF('to',1)}
-  ${c.showCc?chipF('cc',0):''}
-  ${c.showBcc?chipF('bcc',0):''}
+  <div class="fl full"><label>Insert Template</label>${cbField('e_tpl')}</div>
   ${emSubjF(c)}
+  ${emChipF(c,'to',1)}
+  ${emChipF(c,'cc',0)}
+  ${emChipF(c,'bcc',0)}
   ${emBodyF(c,1)}
   ${emFilesF()}
  </div></div><div class="ft"><button class="btn2 g" onclick="closeDrawer()">Cancel</button><button class="btn2 p" id="em_send" ${c.saving?'disabled':''} onclick="emGo()">Send</button></div></div>`;
 }
-/* ============ Email Template drawer (tplForm, S.tform) ============ */
-const tplSnap=c=>JSON.stringify([c.name,c.subj,c.bodyHtml,c.atts.map(a=>a.name)]);
+/* ============ Email Template drawer (tplForm, S.tform): Email Template Name, Subject, Email Body ============ */
+const tplSnap=c=>JSON.stringify([c.name,c.subj,c.bodyHtml]);
 const tplDirty=()=>!!(S.tform&&S.tform.snap!==undefined&&tplSnap(S.tform)!==S.tform.snap);
-function tplOpen(id,fromView){
+function tplOpen(id){
+ if(!emlOK()){toast(MSG_PERM,'r');return}
  const r=id?tplList().find(x=>x.id==id):null;
  if(id&&!r){toast('This email template no longer exists.','r');S.drawer=null;S.tform=null;S.pop=null;renderPop();render();return}
  getMode();stgClosePop();
  S.cform=null;S.aform=null;S.eform=null;
- const c=S.tform={id:r?r.id:null,fromView:!!fromView,name:r?r.name:'',subj:r?r.subject||'':'',bodyHtml:r?r.bodyHtml||'':'',atts:r?(r.attachments||[]).map(a=>({name:a.name,size:a.size,type:a.type})):[],attErr:'',errs:{},saving:false,pk:null,cbId:null,cbQ:'',cbIdx:0,cbItems:[]};
+ const c=S.tform={id:r?r.id:null,name:r?r.name:'',subj:r?r.subject||'':'',bodyHtml:r?r.bodyHtml||'':'',errs:{},saving:false,pk:null,cbId:null,cbQ:'',cbIdx:0,cbItems:[]};
  S.drawer={type:'tplForm'};S.pop=null;renderPop();render();
  c.snap=tplSnap(c);
 }
 function tplCheck(){
  const c=S.tform;
  edSync();
- const nm=c.name.trim(),sj=c.subj.trim(),set=(k,m)=>{if(m)c.errs[k]=m;else delete c.errs[k]};
- set('name',!nm?'Template Name is required.':nm.length>100?'Template Name cannot exceed 100 characters.':tplList().some(t=>t.id!==c.id&&String(t.name).trim().toLowerCase()==nm.toLowerCase())?'Template Name already exists.':'');
- set('subj',!sj?'Subject is required.':sj.length>200?'Subject cannot exceed 200 characters.':'');
- set('body',emBodyInfo(c.bodyHtml).len>5000?'Body cannot exceed 5000 characters.':'');
- if(['name'].concat(EML_FKEYS).some(k=>c.errs[k])){cfRender();const x=document.querySelector('.dr .bd .err');if(x)x.scrollIntoView({block:'center'});return false}
+ const nm=c.name.trim(),set=(k,m)=>{if(m)c.errs[k]=m;else delete c.errs[k]};
+ set('name',!nm?'Email Template Name is required.':tplBr().some(t=>t.id!==c.id&&String(t.name).trim().toLowerCase()==nm.toLowerCase())?'Email Template Name already exists.':'');
+ set('subj',!emPlain(c.subj)?'Subject is required.':'');
+ set('body',emBodyInfo(c.bodyHtml).empty?'Email Body is required.':'');
+ if(['name','subj','body'].some(k=>c.errs[k])){cfRender();const x=document.querySelector('.dr .bd .err');if(x)x.scrollIntoView({block:'center'});return false}
  return true;
 }
 function tplSave(){
@@ -6554,13 +6539,21 @@ function tplSave(){
  setTimeout(()=>{
   if(S.tform!==c)return;
   const bi=emBodyInfo(c.bodyHtml),now=new Date(nowMs()).toISOString();
-  const v={name:c.name.trim(),subject:c.subj.trim(),bodyHtml:bi.empty?'':bi.html,attachments:c.atts.map(a=>({name:a.name,size:a.size,type:a.type}))};
+  const v={name:c.name.trim(),subject:emSan(c.subj),bodyHtml:bi.html};
   const r=c.id?tplList().find(x=>x.id==c.id):null;
-  if(r)Object.assign(r,v,{modifiedBy:ME,modifiedInstant:now}),['party','to','cc','bcc'].forEach(k=>{delete r[k]});
-  else S.data.emailTemplates.unshift({id:'TPL'+Date.now().toString(36)+Math.floor(Math.random()*1e4),...v,createdBy:ME,createdInstant:now,modifiedBy:'',modifiedInstant:''});
+  if(r)Object.assign(r,v,{modifiedBy:ME,modifiedOn:now});
+  else S.data.emailTemplates.unshift({id:'TPL'+Date.now().toString(36)+Math.floor(Math.random()*1e4),...v,branch:S.lb,createdBy:ME,createdOn:now,modifiedBy:'--',modifiedOn:'--'});
   S.drawer=null;S.tform=null;render();
-  toast(r?'Email template updated successfully.':'Email template created successfully.','g');
+  toast(r?'Email template updated successfully.':'Email template saved successfully.','g');
  },300);
+}
+function tplFormHTML(){
+ const c=S.tform;
+ return `<div class="drb" onclick="closeDrawer()"></div><div class="dr cfm eml"><div class="hd"><h2>${c.id?'Edit':'Add'} Email Template</h2>${XR}</div><div class="bd"><div class="g2">
+  <div class="fl full"><label>Email Template Name<span class="rq">*</span></label><input class="inp${c.errs.name?' bad':''}" id="em_name" placeholder="Enter Email Template Name" autocomplete="off" value="${esc(c.name)}" oninput="emSet('name',this)">${emErr(c,'name')}</div>
+  ${emSubjF(c)}
+  ${emBodyF(c,1)}
+ </div></div><div class="ft"><button class="btn2 g" onclick="closeDrawer()">Cancel</button><button class="btn2 p" id="tpl_save" ${c.saving?'disabled':''} onclick="tplSave()">Save</button></div></div>`;
 }
 /* ---- View Email Template (read-only) ---- */
 function tplViewOpen(id){
@@ -6569,18 +6562,7 @@ function tplViewOpen(id){
  S.drawer={type:'tplView',id};render()}
 function tplViewHTML(){
  const r=tplList().find(x=>x.id==S.drawer.id);if(!r)return '';
- const at=r.attachments||[],bi=emBodyInfo(r.bodyHtml||'');
- const att=`<div class="fl full"><label>Attachments</label>${at.length?`<div class="tw emat"><table class="t"><thead><tr><th>Name</th></tr></thead><tbody>${at.map(x=>`<tr><td><span class="emfn">${esc(x.name)}</span> <span class="emvs">${liSize(+x.size||0)}</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="emvn">--</div>'}</div>`;
- return `<div class="drb" onclick="closeDrawer()"></div><div class="dr cfm eml emv"><div class="hd"><h2>View Email Template</h2>${XR}</div><div class="bd"><div class="g2">${fl('Template Name',esc(r.name),'',{full:1,req:1})}${fl('Subject',esc(r.subject||''),'',{full:1,req:1})}<div class="fl full"><label>Body</label><div class="emvb">${bi.empty?'<div class="emvn">--</div>':emvBody(r.bodyHtml)}</div></div>${att}</div></div><div class="ft"><button class="btn2 g" onclick="closeDrawer()">Cancel</button><button class="btn2 p" onclick="tplOpen('${escJS(r.id)}',true)">Edit</button></div></div>`}
-function tplFormHTML(){
- const c=S.tform;
- return `<div class="drb" onclick="closeDrawer()"></div><div class="dr cfm eml"><div class="hd"><h2>${c.id?'Edit':'Add'} Email Template</h2>${XR}</div><div class="bd"><div class="g2">
-  <div class="fl full"><label>Template Name<span class="rq">*</span></label><input class="inp${c.errs.name?' bad':''}" id="em_name" placeholder="Enter Template Name" autocomplete="off" value="${esc(c.name)}" oninput="emSet('name',this)">${emErr(c,'name')}</div>
-  ${emSubjF(c)}
-  ${emBodyF(c,0)}
-  ${emFilesF()}
- </div></div><div class="ft"><button class="btn2 g" onclick="closeDrawer()">Cancel</button><button class="btn2 p" id="tpl_save" ${c.saving?'disabled':''} onclick="tplSave()">Save</button></div></div>`;
-}
+ return `<div class="drb" onclick="closeDrawer()"></div><div class="dr cfm eml emv"><div class="hd"><h2>View Email Template</h2>${XR}</div><div class="bd"><div class="g2">${fl('Email Template Name',esc(r.name),'',{full:1,req:1})}${fl('Subject',emSan(r.subject||''),'',{full:1,req:1})}<div class="fl full"><label>Email Body<span class="rq">*</span></label><div class="emvb">${emvBody(r.bodyHtml)}</div></div></div></div><div class="ft"><button class="btn2 g" onclick="closeDrawer()">Cancel</button><button class="btn2 p" onclick="tplOpen('${escJS(r.id)}')">Edit</button></div></div>`}
 /* ============ Confirm Action: unsaved changes in the Create / Edit / Duplicate drawers ============ */
 const CA={open:false,ret:null};
 function afSnap(c){
